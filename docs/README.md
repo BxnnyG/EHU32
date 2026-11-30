@@ -1,68 +1,38 @@
-# EHU32 Documentation
+# EHU32 documentation
 
-Welcome to the EHU32 documentation hub. EHU32 brings Bluetooth audio to Opel/Vauxhall vehicles by integrating with the onboard display and radio over MS-CAN.
+[← Main README](../README.md)
 
-← [Back to main README](../README.md) | [EHU32_wiring.pdf](../EHU32_wiring.pdf)
+## Start here
 
----
+| If you… | Read |
+|---|---|
+| are new and want to build one | **[Getting started](getting-started.md)** |
+| need to wire the modules | [Wiring](wiring.md) – pins, PCM5102 jumpers, CAN transceiver choice |
+| need to power it | [Power supply](power-supply.md) – 7805 vs. buck vs. USB, capacitors, battery drain |
+| want to install inside your radio | [Radio guides](radios/README.md): [CD30/CD30MP3](radios/cd30-cd30mp3.md) · [CD70/DVD90](radios/cd70-dvd90.md) · [CD40USB](radios/cd40usb.md) · [CDC40/DVD100/others](radios/other-radios.md) |
+| want to flash/update | [Firmware](firmware.md) – build, flash, OTA, buttons, reset |
+| have a problem | [Troubleshooting](troubleshooting.md) |
+| develop / research CAN | [CAN & displays](can-and-displays.md) |
+| want the source of a claim | [Knowledge base](knowledge-base.md) (issue digest) · [Datasheet facts](datasheets.md) |
+| review these docs | [Documentation audit](doc-audit.md) |
+| want to help with measurements/datasheets | [Research to-do](research-todo.md) |
 
-## Supported Radios
+## How to read the markers
 
-| Radio | Manufacturer | AUX | Status |
-|-------|-------------|-----|--------|
-| CD30 | Delphi/Grundig | Internal | Supported |
-| CD30 MP3 | Delphi/Grundig | Internal | Supported |
-| CD40 USB | Delphi | Factory | Supported |
-| CDC40 Opera | Blaupunkt / Delphi | Via DAB emulation | In Progress — see [Issue #19](https://github.com/PNKP237/EHU32/issues/19) |
-| CD70 Navi | Siemens/VDO | Internal | Supported (best documented) |
-| DVD90 Navi | Siemens/VDO | Internal | In Progress — see [Issue #16](https://github.com/PNKP237/EHU32/issues/16) |
+| Marker | Meaning |
+|---|---|
+| ✅ | confirmed by the upstream maintainer, by the source code, or verified by a test |
+| 🟡 | reported by community members, not confirmed by the maintainer |
+| ⚠️ | derived by us (photos, datasheets, reasoning) – **measure before you solder** |
 
-## Supported Displays
+Each claim links to the issue comment it comes from. If you find something wrong, send a pull request with a photo or measurement (issues are disabled on this fork; hardware findings are also welcome in the [upstream issue tracker](https://github.com/PNKP237/EHU32/issues)) – see [CONTRIBUTING](../CONTRIBUTING.md#how-to-contribute-documentation).
 
-| Display | Description |
-|---------|-------------|
-| CID | Colour Information Display |
-| GID (single-line) | Graphic Information Display, one text line |
-| GID (three-line) | Graphic Information Display, three text lines |
-| BID | Basic Information Display |
-| TID | Trip Information Display |
+## Images
 
----
-
-## Documentation Index
-
-| File | Description |
-|------|-------------|
-| [hardware-overview.md](hardware-overview.md) | Bill of materials, ESP32 pin assignments, wiring overview |
-| [can-bus-connection.md](can-bus-connection.md) | MS-CAN bus details, access points, transceiver selection |
-| [power-supply.md](power-supply.md) | Power options: PCB 5V, buck converter, USB charger |
-| [aux-audio-connection.md](aux-audio-connection.md) | PCM5102A setup, AUX wiring, ground loop notes |
-| [compilation-guide.md](compilation-guide.md) | Arduino IDE settings, sdkconfig, flashing |
-| [troubleshooting.md](troubleshooting.md) | Common issues and fixes |
-| [faq.md](faq.md) | Frequently asked questions |
-| **Community knowledge** | |
-| [known-issues-and-solutions.md](known-issues-and-solutions.md) | Recurring problems and confirmed solutions from community discussions |
-| [community-knowledge.md](community-knowledge.md) | ESP32 board compatibility, display limits, data availability, device tips |
-| [radio-specific-notes.md](radio-specific-notes.md) | Radio-specific technical details: CD30, CD40, CD70, DVD90, CDC40 Opera |
-| **Installation guides** | |
-| [installation-cd30-cd30mp3.md](installation-cd30-cd30mp3.md) | CD30 / CD30 MP3 internal installation |
-| [installation-cd40usb.md](installation-cd40usb.md) | CD40 USB internal installation |
-| [installation-cd70-navi.md](installation-cd70-navi.md) | CD70 Navi internal installation |
-| [installation-dvd90-navi.md](installation-dvd90-navi.md) | DVD90 Navi installation (in progress) |
-| [installation-cdc40-opera.md](installation-cdc40-opera.md) | CDC40 Opera (in progress) |
-
----
-
-## Quick Start
-
-1. Read [hardware-overview.md](hardware-overview.md) for the bill of materials and wiring diagram.
-2. Choose your radio's installation guide from the table above.
-3. Follow [compilation-guide.md](compilation-guide.md) to build and flash the firmware.
-4. If something isn't working, check [troubleshooting.md](troubleshooting.md).
-
-## Links
-
-- [Main README](../README.md)
-- [EHU32_wiring.pdf](../EHU32_wiring.pdf)
-- [GitHub repository](https://github.com/PNKP237/EHU32)
-- [Wiki](https://github.com/PNKP237/EHU32/wiki)
+| File | Content |
+|---|---|
+| [wiring-overview.svg](images/wiring-overview.svg) | ESP32 ↔ PCM5102 ↔ CAN transceiver ↔ car |
+| [power-7805.svg](images/power-7805.svg) | recommended 7805 supply with capacitor values |
+| [pcm5102-jumpers.svg](images/pcm5102-jumpers.svg) | H1L–H4L jumper settings |
+| [cd30mp3/](images/cd30mp3/) | annotated CD30 MP3 board photos |
+| [../EHU32_wiring.pdf](../EHU32_wiring.pdf) | original upstream wiring drawing |

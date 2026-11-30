@@ -67,15 +67,16 @@ volatile uint8_t canISO_frameSpacing=0;
  *
  * AC panel knob (CAN_ID_AC_BUTTON = 0x208, 3 bytes):
  *   Byte 0: event type (0x08 = scroll, 0x01 = pressed, 0x00 = released)
- *   Byte 1: button identifier (0x16 = temp knob scroll, 0x17 = temp knob press)
+ *   Byte 1: button identifier (0x16 = ECC selector knob rotation, 0x17 = selector knob press)
  *   Byte 2: step value (0x01 = up, 0xFF = down, 0x00 = press, 0x02 = release)
  *
- * Measurement request to DIS (CAN_ID_DIS_REQUEST = 0x246, up to 7 bytes, KWP-2000 format):
+ * Measurement request to DIS (CAN_ID_DIS_REQUEST = 0x246, up to 7 bytes, GMLAN service $AA):
  *   {0x06, 0xAA, 0x01, 0x01, block0, block1, block2}
- *   0xAA = ReadDataByLocalIdentifier service, 0x01 0x01 = parameter group
+ *   byte 0 = number of following bytes, 0xAA = GMLAN ReadDataByPacketIdentifier,
+ *   byte 2 = 0x01 (send once), bytes 3+ = measurement block IDs (incl. block 0x01)
  *   block IDs: 0x0B=coolant, 0x0E=speed, 0x13=battery voltage
  *
- * Measurement request to ECC (CAN_ID_ECC_REQUEST = 0x248, same KWP-2000 format):
+ * Measurement request to ECC (CAN_ID_ECC_REQUEST = 0x248, same format):
  *   block IDs: 0x07=battery voltage, 0x10=coolant, 0x11=RPM+speed
  *
  * Voltage / coolant single-block requests (CAN_ID_DIS_REQUEST or CAN_ID_ECC_REQUEST, 5 bytes):
@@ -85,10 +86,10 @@ const twai_message_t  simulate_scroll_up={ .identifier=CAN_ID_SWC_SCROLL, .data_
                       simulate_scroll_down={ .identifier=CAN_ID_SWC_SCROLL, .data_length_code=3, .data={0x08, 0x6A, 0xFF}},     // scroll wheel: one step down
                       simulate_scroll_press={ .identifier=CAN_ID_SWC_BUTTON, .data_length_code=3, .data={0x01, 0x84, 0x0}},    // scroll wheel centre: pressed
                       simulate_scroll_release={ .identifier=CAN_ID_SWC_BUTTON, .data_length_code=3, .data={0x0, 0x84, 0x02}},  // scroll wheel centre: released
-                      Msg_ACmacro_down={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x08, 0x16, 0x01}},        // AC temp knob: one step down (towards cooler)
-                      Msg_ACmacro_up={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x08, 0x16, 0xFF}},          // AC temp knob: one step up (towards warmer)
-                      Msg_ACmacro_press={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x01, 0x17, 0x0}},        // AC temp knob: pressed
-                      Msg_ACmacro_release={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x0, 0x17, 0x02}},      // AC temp knob: released
+                      Msg_ACmacro_down={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x08, 0x16, 0x01}},        // ECC selector knob: one step (+1)
+                      Msg_ACmacro_up={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x08, 0x16, 0xFF}},          // ECC selector knob: one step (-1)
+                      Msg_ACmacro_press={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x01, 0x17, 0x0}},        // ECC selector knob: pressed
+                      Msg_ACmacro_release={ .identifier=CAN_ID_AC_BUTTON, .data_length_code=3, .data={0x0, 0x17, 0x02}},      // ECC selector knob: released
                       Msg_MeasurementRequestDIS={ .identifier=CAN_ID_DIS_REQUEST, .data_length_code=7, .data={0x06, 0xAA, 0x01, 0x01, 0x0B, 0x0E, 0x13}},  // request coolant + speed + voltage from DIS
                       Msg_MeasurementRequestECC={ .identifier=CAN_ID_ECC_REQUEST, .data_length_code=7, .data={0x06, 0xAA, 0x01, 0x01, 0x07, 0x10, 0x11}},  // request voltage + coolant + RPM/speed from ECC
                       Msg_VoltageRequestDIS={ .identifier=CAN_ID_DIS_REQUEST, .data_length_code=5, .data={0x04, 0xAA, 0x01, 0x01, 0x13}},      // request battery voltage from DIS only
@@ -104,8 +105,8 @@ const twai_message_t  simulate_scroll_up={ .identifier=CAN_ID_SWC_SCROLL, .data_
  *
  * Msg_AbortTransmission — sends {0x32, …} to CAN_ID_DISPLAY_WRITE (0x2C1), which is an
  * ISO 15765-2 "Abort" flow-control value.  Forces the radio to stop its current
- * multi-frame sequence.  Use only as a last resort since some displays react to 0x32
- * with a soft-reset.
+ * multi-frame sequence.  Use only as a last resort: factory radios don't tolerate
+ * being aborted repeatedly and may reboot or shut the bus down (see upstream wiki).
  *
  * Note: the .ss (single-shot) flag cannot be set via the designated initialiser
  * because it lives inside a union in twai_message_t.  It is set in canReceiveTask
@@ -115,8 +116,8 @@ twai_message_t  Msg_PreventDisplayUpdate={ .identifier=CAN_ID_DISPLAY_WRITE, .da
 
 /* twai_init() — initialise the ESP-IDF TWAI (CAN) driver at 95 kbit/s.
  *
- * Pin assignment:   TX = GPIO 5  (to SN65HVD230 TXD pin)
- *                   RX = GPIO 4  (from SN65HVD230 RXD pin, also ext0 wake-up)
+ * Pin assignment:   TX = GPIO 5  (to the CAN transceiver's TXD pin)
+ *                   RX = GPIO 4  (from the transceiver's RXD pin, also ext0 wake-up)
  * Bus speed:        95 kbit/s (MS-CAN)
  *   Timing: APB clock = 80 MHz, prescaler brp=42 → tq = 42/80MHz = 0.525 µs
  *   tseg_1=15, tseg_2=4, sjw=3  → bit time = (1+15+4)*0.525 µs ≈ 10.5 µs → 95.24 kbit/s
@@ -296,7 +297,7 @@ void canReceiveTask(void *pvParameters){
  *   0x501 — Radio general status
  *     data[3] = 0x18 → radio is shutting down → trigger a2dp_shutdown().
  *
- *   0x546 — DIS (display module) measurement block response (KWP-2000)
+ *   0x546 — DIS (display module) measurement block response (GMLAN $AA)
  *     data[0]: block ID
  *       0x0B — coolant temperature: data[5] - 40 = °C
  *       0x0E — vehicle speed:       (data[2]<<8 | data[3]) / 128 = km/h
@@ -304,7 +305,7 @@ void canReceiveTask(void *pvParameters){
  *     Once all three flags (CAN_voltage_recvd, CAN_coolant_recvd,
  *     CAN_speed_recvd) are set, CAN_new_dataSet_recvd is raised.
  *
- *   0x548 — ECC (climate control) measurement block response (KWP-2000)
+ *   0x548 — ECC (climate control) measurement block response (GMLAN $AA)
  *     data[0]: block ID
  *       0x07 — battery voltage: data[2] / 10 = V
  *              If the value is outside 9–16 V, the Vectra-C erratic-voltage

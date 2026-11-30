@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <rect width="1000" height="620" fill="#ffffff"/>
+  <text x="500" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#111">EHU32 wiring overview</text>
+  <text x="500" y="50" text-anchor="middle" font-size="12" fill="#555">Pins as defined in src/config.h. Solid = required, dashed = optional.</text>
+
+  <!-- ESP32 -->
+  <rect x="380" y="90" width="240" height="380" rx="10" fill="#1f2937" stroke="#111" stroke-width="2"/>
+  <text x="500" y="118" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">ESP32 DevKit</text>
+  <text x="500" y="136" text-anchor="middle" fill="#9ca3af" font-size="11">classic ESP32 (not S2/S3/C3)</text>
+  <g fill="#fff" font-size="13">
+    <text x="392" y="180">GPIO26  (BCK)</text>
+    <text x="392" y="210">GPIO25  (LRCK)</text>
+    <text x="392" y="240">GPIO22  (DIN)</text>
+    <text x="392" y="270">GPIO23  (XSMT/mute)</text>
+    <text x="392" y="300">GPIO27  (PCM_ENABLE)</text>
+    <text x="392" y="350">VIN (5V)</text>
+    <text x="392" y="380">GND</text>
+    <text x="608" y="180" text-anchor="end">GPIO5  (CAN TX)</text>
+    <text x="608" y="210" text-anchor="end">GPIO4  (CAN RX)</text>
+    <text x="608" y="350" text-anchor="end">VIN (5V)</text>
+    <text x="608" y="380" text-anchor="end">GND</text>
+  </g>
+
+  <!-- PCM5102A -->
+  <rect x="60" y="140" width="200" height="270" rx="10" fill="#6b21a8" stroke="#111" stroke-width="2"/>
+  <text x="160" y="166" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">PCM5102A module</text>
+  <g fill="#fff" font-size="13">
+    <text x="248" y="180" text-anchor="end">BCK</text>
+    <text x="248" y="210" text-anchor="end">LCK</text>
+    <text x="248" y="240" text-anchor="end">DIN</text>
+    <text x="248" y="270" text-anchor="end">XSMT (H3L open!)</text>
+    <text x="248" y="350" text-anchor="end">VIN</text>
+    <text x="248" y="380" text-anchor="end">GND</text>
+    <text x="72" y="300">SCK pad → GND</text>
+    <text x="72" y="320">(solder bridge)</text>
+  </g>
+
+  <!-- CAN transceiver -->
+  <rect x="740" y="140" width="200" height="270" rx="10" fill="#0e7490" stroke="#111" stroke-width="2"/>
+  <text x="840" y="166" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">CAN transceiver</text>
+  <text x="840" y="184" text-anchor="middle" fill="#cffafe" font-size="11">MCP2551 / TJA1050 / TJA1051</text>
+  <g fill="#fff" font-size="13">
+    <text x="752" y="210">TXD / CTX</text>
+    <text x="752" y="240">RXD / CRX</text>
+    <text x="752" y="350">VCC (5V*)</text>
+    <text x="752" y="380">GND</text>
+    <text x="928" y="270" text-anchor="end">CANH</text>
+    <text x="928" y="300" text-anchor="end">CANL</text>
+  </g>
+
+  <!-- I2S lines -->
+  <g stroke="#dc2626" stroke-width="3" fill="none">
+    <line x1="262" y1="175" x2="380" y2="175"/>
+    <line x1="262" y1="205" x2="380" y2="205"/>
+    <line x1="262" y1="235" x2="380" y2="235"/>
+    <line x1="262" y1="265" x2="380" y2="265"/>
+  </g>
+  <!-- CAN logic -->
+  <g stroke="#dc2626" stroke-width="3" fill="none">
+    <path d="M620 175 H690 V205 H740"/>
+    <path d="M620 205 H670 V235 H740"/>
+  </g>
+  <!-- optional GPIO27 -->
+  <path d="M380 295 H320 V560 H690 V420" stroke="#6b7280" stroke-width="2" stroke-dasharray="7 5" fill="none"/>
+  <text x="330" y="552" fill="#374151" font-size="12">optional: GPIO27 LOW = "on" (switches DAC supply or transceiver standby, see wiring.md)</text>
+
+  <!-- power -->
+  <g stroke="#ea580c" stroke-width="3" fill="none">
+    <line x1="262" y1="345" x2="380" y2="345"/>
+    <line x1="620" y1="345" x2="740" y2="345"/>
+  </g>
+  <g stroke="#374151" stroke-width="3" fill="none">
+    <line x1="262" y1="375" x2="380" y2="375"/>
+    <line x1="620" y1="375" x2="740" y2="375"/>
+  </g>
+  <rect x="400" y="490" width="200" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <text x="500" y="510" text-anchor="middle" font-weight="bold" fill="#9a3412">Switched 5V supply</text>
+  <text x="500" y="526" text-anchor="middle" font-size="11" fill="#9a3412">see power-supply.md</text>
+  <line x1="500" y1="490" x2="500" y2="470" stroke="#ea580c" stroke-width="3"/>
+
+  <!-- vehicle side -->
+  <path d="M942 265 H975 V460" stroke="#2563eb" stroke-width="3" fill="none"/>
+  <path d="M942 295 H960 V460" stroke="#2563eb" stroke-width="3" fill="none"/>
+  <rect x="800" y="460" width="190" height="64" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="895" y="482" text-anchor="middle" font-weight="bold" fill="#1e3a8a">Vehicle MS-CAN</text>
+  <text x="895" y="499" text-anchor="middle" font-size="11" fill="#1e3a8a">OBD-II pin 3 = CANH, 11 = CANL</text>
+  <text x="895" y="514" text-anchor="middle" font-size="11" fill="#1e3a8a">or radio's CAN transceiver pins</text>
+
+  <path d="M60 280 H30 V460" stroke="#16a34a" stroke-width="3" fill="none"/>
+  <rect x="10" y="460" width="230" height="64" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+  <text x="125" y="482" text-anchor="middle" font-weight="bold" fill="#14532d">Radio AUX input</text>
+  <text x="125" y="499" text-anchor="middle" font-size="11" fill="#14532d">L / R / audio GND (line level,</text>
+  <text x="125" y="514" text-anchor="middle" font-size="11" fill="#14532d">never headphones/speakers)</text>
+
+  <text x="500" y="600" text-anchor="middle" font-size="12" fill="#555">* MCP2551/TJA1050 run on 5V and drive RXD with 5V logic into a 3.3V GPIO - works in practice but is out of spec. See wiring.md.</text>
+</svg>

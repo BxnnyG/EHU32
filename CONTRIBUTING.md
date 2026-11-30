@@ -4,6 +4,8 @@ Thank you for your interest in contributing to EHU32! This project is built and 
 
 For a project overview, see the [README](README.md).
 
+> **This repository is a documentation-focused fork of [PNKP237/EHU32](https://github.com/PNKP237/EHU32).** Firmware bugs, feature requests and code changes belong upstream (issues and pull requests there). Documentation fixes, photos and measurements are welcome here as pull requests – issues are disabled on this fork.
+
 ---
 
 ## Table of Contents
@@ -83,7 +85,7 @@ Serial debug output is extremely helpful for diagnosing issues. To enable it, un
 - **Libraries** (install via the Arduino Library Manager or manually):
   - [ESP32-A2DP](https://github.com/pschatzmann/ESP32-A2DP) **v1.8.7**
   - [arduino-audio-tools](https://github.com/pschatzmann/arduino-audio-tools) **v1.1.1**
-- **`sdkconfig` modification** — the TWAI driver requires specific settings to work correctly. See the [Compilation notes](README.md#compilation-notes) in the README for the exact changes needed and the file location.
+- **`sdkconfig` modification** — documented upstream, but verified to have no effect on the binary with core 2.0.17 (precompiled TWAI driver). See [docs/firmware.md](docs/firmware.md#about-the-sdkconfig-edit-in-the-readme).
 - **Arduino IDE board settings:**
   - Events on Core **0**
   - Arduino on Core **1**
@@ -100,7 +102,7 @@ Serial debug output is extremely helpful for diagnosing issues. To enable it, un
 ### 4. Submit a Pull Request
 
 1. Push your branch to your fork.
-2. Open a Pull Request against the `main` branch of this repository.
+2. Open a Pull Request against the `main` branch of [PNKP237/EHU32](https://github.com/PNKP237/EHU32) (firmware) or of this fork (documentation).
 3. Include a clear description of:
    - What the change does
    - Which vehicles or configurations it was tested with
@@ -117,6 +119,13 @@ Documentation contributions are very welcome. You can improve:
 - CAN bus message documentation for radio models that are not yet fully documented.
 
 **Hardware installation photos are extremely valuable.** If you have installed EHU32 inside a radio unit and have photos of the solder points (5V, CAN, AUX), please share them — either in an issue, a pull request, or the wiki.
+
+Rules that keep the docs trustworthy:
+
+- **Every hardware claim needs a source**: a photo, a measurement, or a link to an issue comment. Mark it ✅ (maintainer-confirmed), 🟡 (community report) or ⚠️ (derived/unverified) like the existing pages.
+- **Photos**: put them in `docs/images/<radio>/`, JPEG ≤ 500 KB, PCB fully in frame and in focus. Annotate with numbered boxes and explain the numbers in a table in the Markdown (text in the image is hard to translate and to fix).
+- **Measurements**: write down what was measured against what (e.g. "pad X vs. chassis, radio on: 8.1 V, radio off: 0 V after 2 min").
+- Never copy pinouts from "standard" tables without checking them on the actual car – OBD 6/14 vs. 3/11 is the classic example.
 
 ---
 

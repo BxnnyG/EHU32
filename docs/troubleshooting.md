@@ -1,128 +1,67 @@
 # Troubleshooting
 
-[← Documentation Index](README.md) | [← Main README](../README.md)
+[← Docs index](README.md)
+
+Sorted by symptom. Every line links to the issue where it was solved. **Legend:** ✅ maintainer-confirmed · 🟡 community · ⚠️ our note.
+
+**Before anything else:** a serial log (`#define DEBUG`, 921600 baud) answers most questions. Include it in issues.
 
 ---
 
-## Compilation & Upload Issues
+## No Bluetooth device visible
 
-### "Sketch too big" / "text section exceeds available space"
+| Cause | Check / fix | Source |
+|---|---|---|
+| CAN on the **wrong OBD pins** (6/14 = HS-CAN) | use **pins 3 (H) and 11 (L)** | ✅ [#4](https://github.com/PNKP237/EHU32/issues/4#issuecomment-2275231914) |
+| Radio/display not running | BT starts only after radio↔display traffic is seen. Radio on, wait. | ✅ [#1](https://github.com/PNKP237/EHU32/issues/1) |
+| First boot learning | wait 30–40 s | ✅ |
+| CAN-H/L swapped, broken jumper wire | measure; one "reset loop + no BT" was a broken jumper | 🟡 [#26](https://github.com/PNKP237/EHU32/issues/26) |
+| Fake/defective SN65HVD230 (boot loop, `spinlock` asserts) | swap to MCP2551/TJA105x | 🟡 [#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3760832774) |
+| Wrong board (ESP32-S3/C3) | classic ESP32 only | ✅ [#22](https://github.com/PNKP237/EHU32/issues/22) |
+| Antenna inside steel cage | route it out | ✅ [#8](https://github.com/PNKP237/EHU32/issues/8) |
 
-**Symptom:** Arduino IDE reports something like:
-```
-Sketch uses 137% of program storage space.
-text section exceeds available space in Flash.
-```
+## Audio
 
-**Fix:** Change the partition scheme in Arduino IDE:
-- Tools → Partition Scheme → **Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)**
+| Symptom | Cause / fix | Source |
+|---|---|---|
+| Stutter, mostly iPhone | **clone ESP32-WROOM-32E with BoyaMicro flash** → use genuine module (WeAct D0WD v3 recommended) | ✅ [#6](https://github.com/PNKP237/EHU32/issues/6#issuecomment-2832689709) |
+| Distortion/clipping at high phone volume | phone applies "absolute volume". Android: Developer options → **Disable absolute volume**; keep phone at ~50–80 %; lower radio **Aux in volume** | ✅ [#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4033945937), [#1](https://github.com/PNKP237/EHU32/issues/1) |
+| Android stutter | Bluetooth settings → EHU32 → disable "Keep volume consistent" (where offered) | ✅ upstream README |
+| Whine/hiss changing with engine | supply noise → 7805 instead of cheap buck/charger, 100 nF + 220–1000 µF at PCM5102 | ✅ [#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-1982783038) · [power](power-supply.md) |
+| Hum | ground loop → isolator (suspected on CD40, unverified) | ⚠️ [#3](https://github.com/PNKP237/EHU32/issues/3) |
+| Silence, display shows titles | wiring ESP32↔PCM5102; **H3L must be open**; SCK pad | ✅ [#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3395278375) |
+| Very quiet | another source on the same AUX input; AUX volume menu | ✅ [#1](https://github.com/PNKP237/EHU32/issues/1) |
+| Muting iPhone doesn't mute | by design (remote volume disabled) | ✅ [#6](https://github.com/PNKP237/EHU32/issues/6) |
 
-Also ensure **Core Debug Level** is set to **None** (Tools → Core Debug Level → None). This reduces binary size.
+## Display
 
-See [Compilation Guide](compilation-guide.md) for full Arduino IDE settings.
+| Symptom | Cause / fix | Source |
+|---|---|---|
+| No track info on CD40USB/DVD100 | AUX screen not detected → test build | ✅ [#27](https://github.com/PNKP237/EHU32/issues/27) |
+| Text cut off at a character | display can't render that char → rest of the line is dropped (e.g. ő, ű; Cyrillic) | ✅ [wiki](https://github.com/PNKP237/EHU32/wiki/Programming-for-Opel-Vauxhall-displays-and-general-GM-CAN%E2%80%90bus-quirks) · [#23](https://github.com/PNKP237/EHU32/issues/23) |
+| Title too long | no scrolling (display doesn't report overflow) | ✅ [#12](https://github.com/PNKP237/EHU32/issues/12) |
+| Stray `ÿ` on CID line 3 | buffer limit with very long strings | ✅ [#6](https://github.com/PNKP237/EHU32/issues/6) |
+| BID strings truncated | BID-optimised builds in #15 | ✅ [#15](https://github.com/PNKP237/EHU32/issues/15) |
+| Speed shows ~half the real value | conversion issue reported, fix not confirmed | 🟡 [#3](https://github.com/PNKP237/EHU32/issues/3) |
+| Voltage nonsense on Vectra C/Signum | ECC differences; v0.9.5 falls back to display data | ✅ [#6](https://github.com/PNKP237/EHU32/issues/6), [#5](https://github.com/PNKP237/EHU32/issues/5) |
+| Radio clicks/restarts after ~30 min in speed mode | too many display writes; maintainer plans to drop speed readout | ✅ [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3377947717) |
+| BID shows only consumption after spamming play/pause | let the car sleep (power cycle didn't help) | 🟡 [#15](https://github.com/PNKP237/EHU32/issues/15) |
 
----
+## Controls
 
-### OpenOCD / JTAG error after upload
+| Symptom | Fix | Source |
+|---|---|---|
+| Sound menu needs two presses (CD30/CD40) | expected – press SOUND twice | ✅ |
+| Audio menu locked | hold 9 ~1 s, then open menu | ✅ [#15](https://github.com/PNKP237/EHU32/issues/15) |
+| Radio ◀ ▶ reversed (some CD30MP3) | beta "reverse" build | ✅ [#21](https://github.com/PNKP237/EHU32/issues/21) |
+| Climate menu "moves by itself" (Vectra C) | fixed in 0.9.5 (AC macro only after ≥ 0.4 s hold) | ✅ [#7](https://github.com/PNKP237/EHU32/issues/7) |
+| Play/pause on wheel does nothing with factory UHP | intentional – UHP uses that button | ✅ [#23](https://github.com/PNKP237/EHU32/issues/23) |
 
-**Symptom:** After a successful upload, the Arduino IDE console shows an OpenOCD or JTAG-related error.
+## Power / stability
 
-**Fix:** Ignore it. This error is produced by the debug button/interface and does not indicate a problem with the uploaded firmware. The ESP32 has been flashed correctly.
-
----
-
-## Runtime / Vehicle Issues
-
-### Radio crashes or becomes unresponsive when ESP32 is connected
-
-**Symptom:** Connecting the ESP32 causes the radio to reboot, freeze, or display unusual behaviour.
-
-**Possible causes and fixes:**
-1. **ESP32 is powered from the radio's USB port.** Do not do this. Use a separate power source. See [Power Supply Options](power-supply.md).
-2. **CAN bus wiring fault.** Check that CAN-H and CAN-L are not swapped, and that the transceiver VCC matches the module's requirement (5V or 3.3V). See [CAN Bus Connection](can-bus-connection.md).
-3. **Incorrect CAN bus speed.** Verify that the sdkconfig TWAI settings have been applied. See [Compilation Guide](compilation-guide.md).
-
----
-
-### No Bluetooth device visible / cannot pair
-
-**Symptom:** EHU32 does not appear in your phone's Bluetooth scan.
-
-**Explanation:** EHU32 only enables Bluetooth **after it detects CAN bus activity from the radio**. The radio must be powered on and communicating with the display over the MS-CAN bus before Bluetooth is activated.
-
-**Fix:**
-1. Make sure the head unit is switched on (engine or ignition is not required, but the radio must be on).
-2. Wait for the radio to fully start up (it takes a few seconds to start sending CAN messages).
-3. EHU32 should appear in the Bluetooth scan within a few seconds of detecting CAN activity.
-
----
-
-### Audio crackling, stuttering, or dropouts
-
-**Possible causes and fixes:**
-1. **Android "Keep volume consistent" setting.** Go to Bluetooth settings on Android, tap on EHU32, and **disable "Keep volume consistent"**. This setting adjusts the Bluetooth stream volume repeatedly and causes stuttering.
-2. **Non-Espressif ESP32 module.** Some ESP32 boards from third-party manufacturers have I2S timing issues, particularly with iPhones and Huawei phones. Use a board with an **Espressif** RF shield (look for "Espressif" etched on the metal can). See [Hardware Overview](hardware-overview.md).
-3. **Noisy power supply.** Add a 100 µF electrolytic capacitor across ESP32 `VIN` and `GND`. See [Power Supply Options](power-supply.md).
-
----
-
-### Display shows nothing / no startup message
-
-**Symptom:** After powering on, the display remains blank or continues to show the radio's normal content with no EHU32 status message.
-
-**Explanation:** On the **very first boot** (or after a factory reset), EHU32 runs a setup routine that tests the display and vehicle modules. This can take **30–40 seconds**. Be patient.
-
-**Fix:**
-- Turn the head unit on and wait up to 40 seconds.
-- Make sure the radio is fully powered (not just in standby).
-- If nothing appears after 40 seconds, check CAN bus wiring.
-
----
-
-### ESP32 goes to deep sleep immediately
-
-**Symptom:** EHU32 powers on briefly then immediately goes into deep sleep, and the Bluetooth device never appears.
-
-**Explanation:** EHU32 checks for CAN bus activity on startup. If no activity is detected within 100ms, it assumes the vehicle is off and enters deep sleep to save power.
-
-**Fix:** The radio must be powered on **before** EHU32 powers up, or at minimum simultaneously. If using the OBD-II port for power (which is unswitched), the ESP32 may wake briefly when the vehicle is off and find no CAN activity. This is normal behaviour — EHU32 will wake again when CAN bus activity resumes (i.e. when the radio is switched on).
-
----
-
-### CAN bus errors / radio unresponsive after some time
-
-**Symptom:** Initially works, but after a while the radio becomes unresponsive or EHU32 stops functioning.
-
-**Fix:**
-1. Verify sdkconfig TWAI modifications have been applied — see [Compilation Guide](compilation-guide.md).
-2. Check CAN transceiver wiring, particularly the VCC supply.
-3. Confirm the bus speed is configured for **95 kbit/s** (not 500 kbit/s).
-
----
-
-### Wi-Fi hotspot "EHU32-OTA" appearing unexpectedly
-
-**Symptom:** The EHU32 OTA Wi-Fi hotspot appears without you intentionally activating it.
-
-**Explanation:** The OTA hotspot is only activated by holding button **"8"** on the radio for approximately 1 second. If it activates unexpectedly, button "8" may be stuck or being pressed by something.
-
-**Fix:** Press the **"8"** button briefly to exit OTA mode, or perform a reset.
-
----
-
-### Settings or display issues / want to start fresh
-
-**Symptom:** Display shows wrong data, wrong mode, or you want to re-run the initial setup.
-
-**Fix:** Hold button **"9"** for a total of **5 seconds**. This performs a factory reset of all EHU32 settings stored in flash, and the ESP32 will restart and run the full setup routine on next boot.
-
-Note: Pressing "9" briefly (less than 5 seconds) only toggles the display update feature — hold it the full 5 seconds to reset.
-
----
-
-## Related Pages
-
-- [Compilation Guide](compilation-guide.md)
-- [CAN Bus Connection](can-bus-connection.md)
-- [Power Supply Options](power-supply.md)
-- [FAQ](faq.md)
+| Symptom | Fix | Source |
+|---|---|---|
+| Radio crashes when ESP32 is connected | don't use radio USB as supply; check CAN wiring | ✅ [#3](https://github.com/PNKP237/EHU32/issues/3) |
+| ESP32 resets randomly | bad 5 V → caps, better regulator | ✅ [#3](https://github.com/PNKP237/EHU32/issues/3) |
+| Battery drains | permanent supply (OBD pin 16) → switched supply | ⚠️ [power](power-supply.md#battery-drain--what-standby-really-costs) |
+| Versions < 0.9.4 crash occasionally | update | ✅ [#1](https://github.com/PNKP237/EHU32/issues/1) |
