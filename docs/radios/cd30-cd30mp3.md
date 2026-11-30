@@ -34,7 +34,7 @@ The CD30MP3 is the maintainer's second test radio, so it is well supported in fi
 | # | Part | What it is | Relevance |
 |---|---|---|---|
 | 1 | **NXP TJA1041AT** (SO-14) | MS-CAN transceiver | **CAN tap point** ✅ |
-| 2 | ST **A5970D** (SO-8) + Schottky diode + 47 µH inductor ("470") | on-board step-down converter | candidate supply rail – output voltage **unknown, measure** ⚠️ |
+| 2 | ST **A5970D** (SO-8) + Schottky diode + 47 µH inductor ("470") | on-board step-down converter (4–36 V in, ≤ 1 A) ✅ datasheet | candidate supply rail – output voltage set by resistors, **measure** ⚠️ |
 | 3 | NXP SAF77xx (QFP) | radio DSP (a commenter names SAF7730HV on CD30 🟡) | – |
 | 4 | NEC µPD70F33x5 (V850 family) | main microcontroller ⚠️ | – |
 | 5 | NXP tuner IC + crystal | FM/AM tuner | – |
@@ -59,7 +59,9 @@ The maintainer solders MS-CAN *"directly to the legs of TJA1041"*. ✅
 | **13** | **CANH** | `CANH` |
 | **12** | **CANL** | `CANL` |
 
-⚠️ Pin numbers are from the NXP TJA1041A pinout (SO-14: 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 EN, 7 INH, 8 ERR, 9 WAKE, 10 BAT, 11 SPLIT, 12 CANL, 13 CANH, 14 STB). Orientation in the photo was read from the chip marking. **Verify before soldering:**
+✅ Pin numbers checked against the NXP TJA1041A datasheet (SO-14: 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 EN, 7 INH, 8 ERR, 9 WAKE, 10 VBAT, 11 SPLIT, 12 CANL, 13 CANH, 14 STB) – see [datasheet facts](../datasheets.md#can-transceivers-inside-the-radios). ⚠️ The **orientation** in the photo was read from the chip marking. **Verify before soldering:**
+
+0. Radio on: **pin 3 ≈ 5 V** (VCC) and **pin 10 ≈ battery voltage** (VBAT). If that matches, the orientation is right.
 
 1. Radio out of the car: follow the trace from the pad to the rear connector (continuity mode). In the car, the matching harness pin must have continuity to OBD pin 3 (CANH) / 11 (CANL).
 2. Radio running: both pins ≈ 2.5 V to ground.
@@ -87,6 +89,8 @@ feeding a 7805 with 470 µF + 100 nF in, 1000 µF + 100 nF out, and 220 µF on t
 | Tabs of the SOT-223 regulators on the board | switched 12 V or a regulated rail |
 | CD mechanism connector (#9) supply pins | CD drive rail (~8 V) |
 
+**Computing the A5970D output without power** ✅ (datasheet): the output voltage is set by a divider on **FB = pin 5**: `Vout = 1.235 V × (1 + R_top / R_bottom)` (R_top from the output to FB, R_bottom from FB to GND). Read the two resistor codes next to the chip (photo P3 in the [research to-do](../research-todo.md)) and you know the rail before measuring.
+
 **Do not** take the 5 V for EHU32 directly from a radio rail unless you know that rail's spare capacity – the ESP32 adds ~180 mA. Feeding your own 7805 from 8/12 V is the safe pattern.
 
 > If you measure these points, please send the values + photo (see [CONTRIBUTING](../../CONTRIBUTING.md)). That turns this section from ⚠️ into ✅.
@@ -102,7 +106,7 @@ Options:
 1. **Internal vias** (as maintainer) – find the AUX L/R traces from the harness connector with continuity mode.
 2. **Car's AUX socket / harness** – if your car has the AUX jack in the console, simply plug a 3.5 mm cable from the PCM5102 jack into it. No radio opening needed.
 
-**Level / clipping:** PCM5102 at full scale outputs ~2.1 Vrms. A community fork measured that this overdrives the CD30 AUX input stage and calibrated to −6 dB (~1.05 Vrms). 🟡 ([#23](https://github.com/PNKP237/EHU32/issues/23#issuecomment-5464918079)) Until that lands upstream: keep the phone at ~50–80 % volume and/or lower **Aux in volume** in the radio's audio menu. ✅ ([#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4077186708))
+**Level / clipping:** PCM5102 at full scale outputs **2.1 Vrms** ✅ (datasheet). A community fork measured that this overdrives the CD30 AUX input stage and calibrated to −6 dB (~1.05 Vrms). 🟡 ([#23](https://github.com/PNKP237/EHU32/issues/23#issuecomment-5464918079)) Until that lands upstream: keep the phone at ~50–80 % volume and/or lower **Aux in volume** in the radio's audio menu. ✅ ([#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4077186708))
 
 ---
 

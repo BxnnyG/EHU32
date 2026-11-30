@@ -55,8 +55,8 @@ The firmware drives GPIO27 **HIGH at boot** and **LOW once CAN activity is confi
 What that means in practice ⚠️:
 
 - **Not wired = fine.** The official PDF doesn't use it. The DAC is simply always powered.
-- Use 1: switch the PCM5102 supply with a low-side/high-side switch or an LDO with inhibit input (the maintainer apparently uses an ST **KF50BD** LDO). Saves standby current.
-- Use 2: drive the **Rs** pin of an SN65HVD230 (HIGH = standby, LOW = active per TI datasheet ⚠️ verify) so the transceiver sleeps until the bus is active.
+- Use 1: switch the PCM5102 supply with a low-side/high-side switch or an LDO with inhibit input (the maintainer apparently uses an ST **KF50BD** LDO – inhibit pin only on the SO-8 version, 500 µA vs. 50 µA quiescent ON/OFF; the switching polarity is not stated in the datasheet text, so measure it ✅/⚠️). Saves standby current.
+- Use 2: drive the **Rs** pin (pin 8) of an SN65HVD230: LOW = high-speed (active), ≥ 0.75 × VCC = standby/listen-only ✅ ([datasheet](datasheets.md#can-transceiver-modules-for-ehu32)). Note that most CJMCU-230 modules tie Rs to GND – you'd have to cut that.
 
 ---
 
@@ -72,9 +72,11 @@ What that means in practice ⚠️:
 | H4L | FMT | bridged to L |
 | SCK (front side) | system clock | bridge the pad with solder **or** wire SCK to GND ✅ ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3405859319)) |
 
+Pin functions per TI datasheet ✅: FLT low = normal latency, DEMP low = off, FMT low = I²S, XSMT low = mute. The PLL lets the chip run without SCK (3-wire I²S).
+
 Most boards ship with H1L/H2L/H4L bridged and **H3L also bridged – remove that blob**. Check with a multimeter.
 
-The output is **line level**, high impedance: connect only to the radio's AUX input or active speakers. **Never headphones** – the maintainer warns this can damage the board. ✅ ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3395278375)) Never connect two sources (e.g. EHU32 *and* another BT module) to the same AUX input. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1))
+The output is **line level**, high impedance: connect only to the radio's AUX input or active speakers. The DAC needs **≥ 1 kΩ load per channel** ✅ (datasheet) – **never headphones** (16–32 Ω) – the maintainer warns this can damage the board. ✅ ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3395278375)) Never connect two sources (e.g. EHU32 *and* another BT module) to the same AUX input. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1))
 
 Audio cable colours used in the maintainer's photos: **white = left, red = right, black = audio ground.** ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276))
 
@@ -84,12 +86,12 @@ Audio cable colours used in the maintainer's photos: **white = left, red = right
 
 | Module | VCC | RX logic level into ESP32 | Status |
 |---|---|---|---|
-| **MCP2551** | 5 V | **5 V** ⚠️ | ✅ maintainer's own build & PDF |
+| **MCP2551** | 5 V | **5 V** ✅ (CMOS output to VDD) | ✅ maintainer's own build & PDF |
 | TJA1050 | 5 V | 5 V ⚠️ | ✅ "should work"; 🟡 confirmed by users |
-| **TJA1051T/3** (has VIO pin) | 5 V + VIO = 3.3 V | 3.3 V | ⚠️ cleanest option electrically, few user reports |
+| **TJA1051T/3** (has VIO pin) | 5 V + VIO = 3.3 V | 3.3 V ✅ (VIO 2.8–5.5 V) | cleanest option electrically, few user reports 🟡 |
 | SN65HVD230 (CJMCU-230) | 3.3 V | 3.3 V | 🟡 works for some, **failed for others – many fakes** ✅ ([#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3764542392)) |
 
-⚠️ **Honest note on 5 V transceivers:** ESP32 GPIOs are 3.3 V parts and not specified as 5 V tolerant. MCP2551/TJA1050 output 5 V on RXD. It has worked in the maintainer's car since February 2024 and for many users, but it is out of spec. If you want to be clean: use a TJA1051T/3 with VIO = 3.3 V, or a simple divider on RXD (e.g. 1 kΩ series + 2 kΩ to GND).
+**Honest note on 5 V transceivers:** ESP32 GPIO input high is specified up to **VDD + 0.3 V ≈ 3.6 V** – not 5 V tolerant ✅ ([datasheet](datasheets.md#esp32)). An SN65HVD230 module must not be fed 5 V either (recommended 3.0–3.6 V). MCP2551/TJA1050 output 5 V on RXD. It has worked in the maintainer's car since February 2024 and for many users, but it is out of spec. If you want to be clean: use a TJA1051T/3 with VIO = 3.3 V, or a simple divider on RXD (e.g. 1 kΩ series + 2 kΩ to GND).
 
 A user with a dead SN65HVD230 (boot loop, `spinlock` asserts) fixed everything by swapping to an MCP2551. 🟡 ([#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3760832774))
 
@@ -102,7 +104,7 @@ EHU32 must be on **MS-CAN (95.2 kbit/s)**, not HS-CAN.
 | Location | CAN-H | CAN-L | Status |
 |---|---|---|---|
 | OBD-II port | **pin 3** | **pin 11** | ✅ |
-| CD30MP3 PCB | TJA1041AT pin 13 | TJA1041AT pin 12 | ✅ maintainer solders to the TJA1041 legs; pin numbers ⚠️ datasheet, see [CD30 guide](radios/cd30-cd30mp3.md#2-can-bus) |
+| CD30MP3 PCB | TJA1041AT pin 13 | TJA1041AT pin 12 | ✅ maintainer solders to the TJA1041 legs; pin numbers ✅ NXP datasheet, see [CD30 guide](radios/cd30-cd30mp3.md#2-can-bus) |
 | CD70 Navi / DVD90 PCB | longer test-point track next to TDA1040 | shorter track | ✅ [wiki](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi) |
 | DVD90 harness connector | underside of the connector | | ✅ [#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3319428640) (pins not named) |
 

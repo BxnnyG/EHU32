@@ -48,7 +48,7 @@ What the maintainer runs ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#iss
 - Keep the electrolytic caps **away from the regulator heat** – they age fastest. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3))
 - A Technolog83 build drew 180 mA with the regulator at ~60 °C – the maintainer called that fine. 🟡
 
-**Heat estimate** ⚠️: `P = (Vin − 5 V) × 0.18 A`
+**Heat estimate**: `P = (Vin − 5 V) × 0.18 A`. L7805 in TO-220: RthJA **50 °C/W** without heatsink, max input 35 V, dropout ≈ 2 V ✅ ([datasheet](datasheets.md#regulators)).
 
 | Fed from | Dissipation | Note |
 |---|---|---|
@@ -102,8 +102,8 @@ Pin 16 is **permanent 12 V**. EHU32 goes to deep sleep when the bus is silent an
 
 | Item | Typical standby draw ⚠️ (estimate, not measured on EHU32) |
 |---|---|
-| ESP32 chip in deep sleep | ~10 µA |
-| DevKit LDO (AMS1117) quiescent | ~5 mA |
+| ESP32 chip in deep sleep | 10 µA ✅ (Espressif) |
+| DevKit LDO (AMS1117) quiescent | 5 mA typ., 11 mA max ✅ (datasheet) |
 | Power LEDs (DevKit, PCM5102, CAN module) | 1–5 mA each |
 | PCM5102A module (unless switched off via GPIO27) | several mA |
 | CAN transceiver not in standby | several mA |

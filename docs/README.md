@@ -13,7 +13,7 @@
 | want to flash/update | [Firmware](firmware.md) – build, flash, OTA, buttons, reset |
 | have a problem | [Troubleshooting](troubleshooting.md) |
 | develop / research CAN | [CAN & displays](can-and-displays.md) |
-| want the source of a claim | [Knowledge base](knowledge-base.md) (issue digest) |
+| want the source of a claim | [Knowledge base](knowledge-base.md) (issue digest) · [Datasheet facts](datasheets.md) |
 | review these docs | [Documentation audit](doc-audit.md) |
 | want to help with measurements/datasheets | [Research to-do](research-todo.md) |
 

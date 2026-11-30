@@ -36,7 +36,7 @@ The previous `docs/` (15 files, mostly AI-generated) looked complete but contain
 ## Known weak spots of the current docs
 
 - ⚠️ CD30MP3 **power tap point and AUX vias are not located yet** – photos of the bottom side and measurements are needed.
-- ⚠️ TJA1041A / SN65HVD230 / KF50 pin behaviour is quoted from datasheet knowledge; vendor sites were not reachable when writing. Always verify with a multimeter.
+- ✅ Datasheet facts are now checked against the vendor PDFs ([datasheet facts](datasheets.md)). This also caught one of our own errors: the CD40USB page claimed the TJA1043 has a different pinout than the TJA1041A – it is identical. Open: KF50 inhibit polarity.
 - ⚠️ Standby current figures are estimates, not measurements.
 - Partial reading of the longest issue threads (see [knowledge base](knowledge-base.md)).
 - `EHU32_wiring.pdf` itself is unchanged (no GPIO27, no power). The new SVG complements it.

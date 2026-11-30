@@ -8,21 +8,23 @@ This is the open work list behind every ⚠️ marker in the docs. Each item lin
 
 ## A. Datasheets
 
+**A1–A11 done** (2026-11-30): extracted facts are in [datasheet facts](datasheets.md). Open: only the KF50 inhibit polarity (not in the datasheet text → measure if you use it).
+
 We **link** to vendor datasheets instead of committing the PDFs (vendor terms usually allow download, not redistribution). The relevant facts (pinout, limits) get quoted in the docs with a link.
 
 | # | Part | Why we need it | What to extract | Used in | Status |
 |---|---|---|---|---|---|
-| A1 | **NXP TJA1041A** | CAN tap on CD30MP3 | SO-14 pinout, pin-1 marking, CANH/CANL pins, VCC/BAT pins (for M2) | [CD30 guide §2](radios/cd30-cd30mp3.md#2-can-bus) | ⬜ |
-| A2 | **ST A5970D** | on-board buck on CD30MP3 | FB reference voltage, Vout formula, pinout (FB pin) → compute output from resistor values | [CD30 guide §3](radios/cd30-cd30mp3.md#3-power) | ⬜ |
-| A3 | **TI PCM5102A** | DAC | functions of XSMT/FMT/FLT/DEMP, SCK auto-detect, full-scale output (2.1 Vrms?) | [wiring](wiring.md#pcm5102a-jumpers), [CD30 §4](radios/cd30-cd30mp3.md#4-audio-aux) | ⬜ |
-| A4 | **Espressif ESP32** + **ESP32-WROOM-32** | 5 V transceivers | GPIO absolute max input voltage, strapping pins | [wiring](wiring.md#can-transceiver-choice) | ⬜ |
-| A5 | **Microchip MCP2551** | most common transceiver | RXD high level (5 V?), VDD range | [wiring](wiring.md#can-transceiver-choice) | ⬜ |
-| A6 | **TI SN65HVD230** | 3.3 V transceiver, GPIO27 use | Rs pin levels (standby vs. high speed), VCC range / abs max | [wiring](wiring.md#gpio27--pcm_enable-optional) | ⬜ |
-| A7 | **NXP TJA1051** (T/3 variant) | recommended clean option | VIO pin, RXD level with VIO = 3.3 V | [wiring](wiring.md#can-transceiver-choice) | ⬜ |
-| A8 | **ST L7805** (L78 series) | recommended regulator | dropout, max input, recommended caps, thermal resistance TO-220 | [power](power-supply.md#option-a--7805-inside-the-radio-recommended) | ⬜ |
-| A9 | **ST KF50** (KFxx series) | maintainer's GPIO27 LDO | INHIBIT polarity, inhibit quiescent current | [wiring](wiring.md#gpio27--pcm_enable-optional) | ⬜ |
-| A10 | **AMS1117** | DevKit LDO | quiescent current → standby estimate | [power](power-supply.md#battery-drain--what-standby-really-costs) | ⬜ |
-| A11 | **NXP TJA1043** | CAN tap on CD40USB | pinout | [CD40USB](radios/cd40usb.md) | ⬜ |
+| A1 | **NXP TJA1041A** | CAN tap on CD30MP3 | SO-14 pinout, pin-1 marking, CANH/CANL pins, VCC/BAT pins (for M2) | [CD30 guide §2](radios/cd30-cd30mp3.md#2-can-bus) | ✅ |
+| A2 | **ST A5970D** | on-board buck on CD30MP3 | FB reference voltage, Vout formula, pinout (FB pin) → compute output from resistor values | [CD30 guide §3](radios/cd30-cd30mp3.md#3-power) | ✅ |
+| A3 | **TI PCM5102A** | DAC | functions of XSMT/FMT/FLT/DEMP, SCK auto-detect, full-scale output (2.1 Vrms?) | [wiring](wiring.md#pcm5102a-jumpers), [CD30 §4](radios/cd30-cd30mp3.md#4-audio-aux) | ✅ |
+| A4 | **Espressif ESP32** + **ESP32-WROOM-32** | 5 V transceivers | GPIO absolute max input voltage, strapping pins | [wiring](wiring.md#can-transceiver-choice) | ✅ |
+| A5 | **Microchip MCP2551** | most common transceiver | RXD high level (5 V?), VDD range | [wiring](wiring.md#can-transceiver-choice) | ✅ |
+| A6 | **TI SN65HVD230** | 3.3 V transceiver, GPIO27 use | Rs pin levels (standby vs. high speed), VCC range / abs max | [wiring](wiring.md#gpio27--pcm_enable-optional) | ✅ |
+| A7 | **NXP TJA1051** (T/3 variant) | recommended clean option | VIO pin, RXD level with VIO = 3.3 V | [wiring](wiring.md#can-transceiver-choice) | ✅ |
+| A8 | **ST L7805** (L78 series) | recommended regulator | dropout, max input, recommended caps, thermal resistance TO-220 | [power](power-supply.md#option-a--7805-inside-the-radio-recommended) | ✅ |
+| A9 | **ST KF50** (KFxx series) | maintainer's GPIO27 LDO | INHIBIT polarity, inhibit quiescent current | [wiring](wiring.md#gpio27--pcm_enable-optional) | ✅ |
+| A10 | **AMS1117** | DevKit LDO | quiescent current → standby estimate | [power](power-supply.md#battery-drain--what-standby-really-costs) | ✅ |
+| A11 | **NXP TJA1043** | CAN tap on CD40USB | pinout | [CD40USB](radios/cd40usb.md) | ✅ |
 | A12 | *(optional)* Opel wiring diagram for CD30MP3 harness (TIS2000/EPC) | AUX + AR pins without guessing | Quadlock/rear connector pin table: AUX L/R/GND, AR, CAN, KL30/KL15 | CD30 guide | ⬜ |
 
 How to send them: drop the PDF (or the vendor URL) into the chat with the item number, e.g. "A1".
@@ -88,3 +90,4 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | Date | Change |
 |---|---|
 | 2026-11-30 | List created |
+| 2026-11-30 | A1–A11 datasheets received; TJA1041A/TJA1043 pinout confirmed (CANH 13, CANL 12), A5970D Vout formula added, ESP32 not 5 V tolerant confirmed, SN65HVD230 Rs logic confirmed, PCM5102A pin functions/load confirmed; corrected the wrong claim that TJA1043 has a different pinout |

@@ -21,7 +21,7 @@
 
 Same pattern as the [CD30MP3](cd30-cd30mp3.md): 7805 inside the radio (switched 12 V or CD-drive 8 V), CAN on the transceiver legs or OBD 3/11, audio on AUX. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276))
 
-⚠️ The TJA1043 has a different pinout than the TJA1041 – look up the pinout for the exact part and verify with a multimeter.
+✅ The TJA1043 has the **same SO-14 pinout as the TJA1041A**: **pin 13 = CANH, pin 12 = CANL** (pin 3 = VCC, pin 10 = VBAT for an orientation check) – see [datasheet facts](../datasheets.md#can-transceivers-inside-the-radios). Location on the CD40USB board is not documented yet.
 
 ## CD40USB-specific warnings
 
