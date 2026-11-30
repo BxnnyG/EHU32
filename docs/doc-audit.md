@@ -1,0 +1,37 @@
+# Documentation audit (November 2026)
+
+[← Docs index](README.md)
+
+Why the docs were rebuilt, and what is still weak. Kept on purpose so reviewers can check the reasoning.
+
+## What was wrong in the previous docs
+
+The previous `docs/` (15 files, mostly AI-generated) looked complete but contained contradictions and invented facts:
+
+| Problem | Example | Fixed in |
+|---|---|---|
+| **Contradictory CAN pins** | `can-bus-connection.md`: Quadlock A3/A8 · `radio-specific-notes.md`: Quadlock C2/C3 – neither sourced | removed; replaced by verifiable points + measuring procedure ([wiring](wiring.md)) |
+| **Wrong jumper explanation** | "H3L = I²S format" – H3L is XSMT (mute), driven by GPIO23 | [wiring](wiring.md#pcm5102a-jumpers) |
+| **Invented hardware** | "CD30 USB port", "7805/LM1117 on the CD30 PCB", AUX on "Quadlock C17/18/19" – unsourced | removed; CD30 guide built from real photos |
+| **Wrong sleep behaviour** | "wakes every few seconds", "a few µA" | code only wakes on CAN activity (ext0 on GPIO4); real standby of a DevKit stack is mA ([power](power-supply.md#battery-drain--what-standby-really-costs)) |
+| **Stale OTA info** | SSID `EHU32-OTA` everywhere, but this fork's code uses `EHU32-XXXX` + OTA password | [firmware](firmware.md#ota-update) |
+| **Status contradictions** | DVD90 "in progress" in one file, "confirmed identical" in another | [radios](radios/README.md) |
+| **Typos copied from upstream** | "TDA104x/TDA1050" transceivers – those are **TJA**104x/TJA1050 | fixed |
+| **Placebo instruction** | `sdkconfig` TWAI edit – verified to produce a byte-identical binary with core 2.0.17 | [firmware](firmware.md#about-the-sdkconfig-edit-in-the-readme) |
+| **Duplicate content** | same OBD/CD40/board info in 4–5 files | consolidated into topic pages |
+| **Missing knowledge** | issues #4, #5, #7, #8, #12–#29 not covered at all (CD40 AUX detection, SN65HVD230 fakes, CDC40 progress, clipping, reversed buttons, forks) | [knowledge base](knowledge-base.md), [troubleshooting](troubleshooting.md) |
+| **Conflicting advice** | "phone volume to maximum" (old README) vs. maintainer later recommending ~50 % because of absolute-volume clipping | troubleshooting now explains both |
+
+## Source code (this fork vs. upstream v0.9.5)
+
+- After stripping comments and resolving `config.h` macros, the code is **semantically identical** to upstream except `OTA.ino` (unique SSID + OTA password). ✅ verified by normalised diff.
+- Both versions compile with core 2.0.17 / A2DP 1.8.7 / audio-tools 1.1.1 (91 % of Minimal SPIFFS). ✅
+- Pre-existing upstream quirk, **not changed**: the first-boot wait loop in `setup()` uses `(data[2]!=0x40 || data[2]!=0xC0)` – always true. Harmless in practice, but the intended filter doesn't work.
+
+## Known weak spots of the current docs
+
+- ⚠️ CD30MP3 **power tap point and AUX vias are not located yet** – photos of the bottom side and measurements are needed.
+- ⚠️ TJA1041A / SN65HVD230 / KF50 pin behaviour is quoted from datasheet knowledge; vendor sites were not reachable when writing. Always verify with a multimeter.
+- ⚠️ Standby current figures are estimates, not measurements.
+- Partial reading of the longest issue threads (see [knowledge base](knowledge-base.md)).
+- `EHU32_wiring.pdf` itself is unchanged (no GPIO27, no power). The new SVG complements it.
