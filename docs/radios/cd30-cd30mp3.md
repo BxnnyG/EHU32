@@ -44,7 +44,7 @@ The CD30MP3 is the maintainer's second test radio, so it is well supported in fi
 | 9 | CD mechanism connector | | – |
 | 10 | front panel flat-flex | | – |
 
-Unannotated overview: [cd30mp3-top-overview.jpg](../images/cd30mp3/cd30mp3-top-overview.jpg)
+Unannotated overview: [cd30mp3-top-overview.jpg](../images/cd30mp3/cd30mp3-top-overview.jpg) · close-up of #2: [cd30mp3-a5970d-detail.jpg](../images/cd30mp3/cd30mp3-a5970d-detail.jpg)
 
 ---
 
