@@ -163,7 +163,9 @@
 /* ──────────────────────────────── Pin Definitions ────────────────────────────── */
 /* All pin assignments are defined in config.h:
  *   PCM_MUTE_CTL (23) — PCM5102A soft-mute control: HIGH = unmuted, LOW = muted
- *   PCM_ENABLE   (27) — PCM5102A power enable (active LOW); also releases SN65HVD230
+ *   PCM_ENABLE   (27) — optional, LOW = on: can switch the PCM5102A supply (e.g. via an
+ *                       LDO with inhibit input such as ST KF50BD) or the standby
+ *                       pin of an SN65HVD230. Not used in EHU32_wiring.pdf.
  *   CAN_TX_PIN   (5)  — CAN transceiver TX
  *   CAN_RX_PIN   (4)  — CAN transceiver RX (also ext0 deep-sleep wake-up source)  */
 
@@ -323,8 +325,9 @@ void setup(){
     esp_deep_sleep_start();                     // enter deep sleep
   }
 
-  /* Step 5 — Bus is active: enable PCM5102A (LOW = active) and release the
-   * SN65HVD230 CAN transceiver from standby (active-low STANDBY pin on KF50BD). */
+  /* Step 5 — Bus is active: drive PCM_ENABLE LOW. Optional hardware can use this
+   * to power the PCM5102A (e.g. KF50BD LDO inhibit) or take an SN65HVD230 out of
+   * standby; with the standard wiring nothing is connected to GPIO27. */
   digitalWrite(PCM_ENABLE, LOW);
 
   /* Step 6 — First-boot CAN setup stored in NVS under namespace "my-app". */

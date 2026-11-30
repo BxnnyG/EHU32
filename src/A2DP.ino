@@ -12,12 +12,12 @@
  *   - Handles play/pause/next/previous via AVRCP commands sent from
  *     canProcessTask (steering wheel buttons).
  *   - Mutes the PCM5102A (via PCM_MUTE_CTL) when audio is paused/stopped.
- *   - Attempts automatic reconnection every 2 seconds if no source is
- *     connected.
+ *   - Tries to reconnect to the last paired source (up to 2000 attempts,
+ *     500 ms apart) when no source is connected.
  *
- * Volume control is disabled (A2DPNoVolumeControl) because volume is managed
- * by the car's head unit amplifier via the CAN bus.  Allowing A2DP volume
- * control would result in a confusing secondary volume layer.
+ * Volume control is disabled (A2DPNoVolumeControl): the stream is passed to the
+ * DAC unscaled and volume is set with the radio's own volume control (analogue
+ * AUX path).  Software volume reduction would only cost dynamic range.
  *
  * Dependencies:
  *   - ESP32-AudioTools (AudioTools.h, I2SStream)
@@ -131,8 +131,9 @@ void a2dp_audio_state_changed(esp_a2d_audio_state_t state, void *ptr){  // callb
  * from scaling down audio samples.  The car amplifier provides volume control
  * at the hardware level; software volume reduction would degrade dynamic range.
  *
- * Auto-reconnect: enabled with a 2000 ms initial delay and 500 ms between
- * retries, so the phone reconnects automatically the next time the car starts.
+ * Auto-reconnect: set_auto_reconnect(true, 2000) = up to 2000 reconnect
+ * attempts (the second argument is a retry count, not milliseconds), with
+ * set_reconnect_delay(500) = 500 ms between attempts.
  *
  * After init:
  *   - a2dp_started flag is set.

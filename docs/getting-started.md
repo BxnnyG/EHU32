@@ -2,7 +2,7 @@
 
 [← Docs index](README.md)
 
-You want Bluetooth music in your Astra H / Zafira B / Corsa D / Vectra C / Signum / Meriva with the track title on the original display. This page tells you **what to decide, buy and do – in order.**
+You want Bluetooth music in your Astra H / Zafira B / Corsa D / Vectra C / Signum with the track title on the original display. This page tells you **what to decide, buy and do – in order.**
 
 ---
 

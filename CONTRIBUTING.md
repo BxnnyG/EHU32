@@ -4,6 +4,8 @@ Thank you for your interest in contributing to EHU32! This project is built and 
 
 For a project overview, see the [README](README.md).
 
+> **This repository is a documentation-focused fork of [PNKP237/EHU32](https://github.com/PNKP237/EHU32).** Firmware bugs, feature requests and code changes belong upstream (issues and pull requests there). Documentation fixes, photos and measurements are welcome here as pull requests – issues are disabled on this fork.
+
 ---
 
 ## Table of Contents
@@ -100,7 +102,7 @@ Serial debug output is extremely helpful for diagnosing issues. To enable it, un
 ### 4. Submit a Pull Request
 
 1. Push your branch to your fork.
-2. Open a Pull Request against the `main` branch of this repository.
+2. Open a Pull Request against the `main` branch of [PNKP237/EHU32](https://github.com/PNKP237/EHU32) (firmware) or of this fork (documentation).
 3. Include a clear description of:
    - What the change does
    - Which vehicles or configurations it was tested with

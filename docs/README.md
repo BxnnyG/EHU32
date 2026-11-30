@@ -24,7 +24,7 @@
 | 🟡 | reported by community members, not confirmed by the maintainer |
 | ⚠️ | derived by us (photos, datasheets, reasoning) – **measure before you solder** |
 
-Each claim links to the issue comment it comes from. If you find something wrong, open an issue with a photo or measurement – see [CONTRIBUTING](../CONTRIBUTING.md#how-to-contribute-documentation).
+Each claim links to the issue comment it comes from. If you find something wrong, send a pull request with a photo or measurement (issues are disabled on this fork; hardware findings are also welcome in the [upstream issue tracker](https://github.com/PNKP237/EHU32/issues)) – see [CONTRIBUTING](../CONTRIBUTING.md#how-to-contribute-documentation).
 
 ## Images
 

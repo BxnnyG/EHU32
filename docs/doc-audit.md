@@ -26,6 +26,11 @@ The previous `docs/` (15 files, mostly AI-generated) looked complete but contain
 
 - After stripping comments and resolving `config.h` macros, the code is **semantically identical** to upstream except `OTA.ino` (unique SSID + OTA password). ✅ verified by normalised diff.
 - Both versions compile with core 2.0.17 / A2DP 1.8.7 / audio-tools 1.1.1 (91 % of Minimal SPIFFS). ✅
+- The AI-added **code comments** also contained errors and were corrected (comments only, binary size and normalised code unchanged):
+  - `set_auto_reconnect(true, 2000)` was described as "every 2 seconds" – in ESP32-A2DP the second argument is a **retry count** (500 ms apart via `set_reconnect_delay`).
+  - Measurement requests were labelled "KWP-2000 ReadDataByLocalIdentifier" – `0xAA` is the GMLAN *ReadDataByPacketIdentifier* service.
+  - The AC macro frames were labelled "temperature knob towards cooler/warmer" – they navigate the ECC **selector/menu** knob.
+  - "Volume managed via the CAN bus" – volume is the radio's analogue AUX path; garbled KF50BD/SN65HVD230 description of GPIO27.
 - Pre-existing upstream quirk, **not changed**: the first-boot wait loop in `setup()` uses `(data[2]!=0x40 || data[2]!=0xC0)` – always true. Harmless in practice, but the intended filter doesn't work.
 
 ## Known weak spots of the current docs

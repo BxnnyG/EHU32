@@ -40,7 +40,7 @@ What the maintainer runs ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#iss
 
 | Position | Value | Rating (our recommendation ⚠️) |
 |---|---|---|
-| Regulator input | **470 µF** electrolytic + **100 nF** ceramic | 25 V (35 V if fed from 12 V – automotive rails see spikes) |
+| Regulator input | **470 µF** electrolytic + **100 nF** ceramic | ≥ 25 V (35 V gives more margin on the 12 V rail – automotive rails see spikes) |
 | Regulator output | **1000 µF** electrolytic + **100 nF** ceramic | 10 V or 16 V |
 | On the PCM5102A board | **220 µF** electrolytic directly across its VIN/GND | 10 V or 16 V |
 

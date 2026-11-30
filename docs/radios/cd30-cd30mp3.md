@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | Maker | Delphi-Grundig (maintainer's reference unit: 497 316 088, built 2008) ✅ |
-| Cars | Astra H, Zafira B, Corsa D, Vectra C/Signum (facelift), Meriva |
+| Cars (seen in the issues) | Astra H, Corsa D, Vectra C |
 | AUX | factory AUX input (menu "Aux in volume" exists) |
 | CAN transceiver on board | **NXP TJA1041AT** ✅ (CD40USB uses TJA1043A 🟡) |
 | Maintainer's install | 7805 inside the radio, CAN on TJA1041 legs, audio on internal AUX vias ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)) |

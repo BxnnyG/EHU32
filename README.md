@@ -1,6 +1,6 @@
 # EHU32
 
-ESP32-based Bluetooth audio for Opel/Vauxhall cars (Astra H, Zafira B, Corsa D, Vectra C, Signum, Meriva) – shows the current track on the **factory display** and uses the **factory buttons**.
+ESP32-based Bluetooth audio for Opel/Vauxhall cars (Astra H, Zafira B, Corsa D, Vectra C, Signum) – shows the current track on the **factory display** and uses the **factory buttons**.
 
 > Fork of [PNKP237/EHU32](https://github.com/PNKP237/EHU32) (firmware v0.9.5). This fork adds a rebuilt documentation set with installation photos, power-supply guidance and an issue-tracker digest, plus a unique OTA hotspot name. All firmware credit goes to the upstream author.
 
