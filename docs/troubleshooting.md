@@ -56,6 +56,13 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Radio ◀ ▶ reversed (some CD30MP3) | beta "reverse" build | [#21](https://github.com/PNKP237/EHU32/issues/21) |
 | Climate menu "moves by itself" (Vectra C) | fixed in 0.9.5 (AC macro only after ≥ 0.4 s hold) | [#7](https://github.com/PNKP237/EHU32/issues/7) |
 | Play/pause on wheel does nothing with factory UHP | intentional – UHP uses that button | [#23](https://github.com/PNKP237/EHU32/issues/23) |
+| The 4-way button on CD30 MP3 / CD70 does nothing for EHU32 | it sends no CAN messages – EHU32 can't see it. Use the steering wheel or the ◀ ▶ buttons (hold ≥ 0.4 s, test build) | [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3289876405) |
+
+## OTA update
+
+| Symptom | Fix | Source |
+|---|---|---|
+| OTA upload stops at ~70 % ("error receiving"), EHU32 restarts | retry; factory-reset (hold 9 for 5 s) and flash again; as last resort flash by USB. An upload normally takes 90–120 s | [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3324805564) |
 
 ## Power / stability
 

@@ -17,3 +17,5 @@ Status as of the upstream issue tracker in **November 2026** (firmware v0.9.5 in
 | Astra J / Insignia (CD300/CD400) | – | ❌ different protocol, not planned | – | ✅ [#25](https://github.com/PNKP237/EHU32/issues/25) |
 
 **Requirement for every radio:** MS-CAN display integration (CID/GID/BID/TID) and an AUX input (or the DAB route on CDC40).
+
+Keep the factory display installed – it links other buses to MS-CAN; without it radio and climate control stop working ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2631885222)).
