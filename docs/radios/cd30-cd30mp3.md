@@ -14,6 +14,14 @@ Sources for everything on this page: upstream issues [#3](https://github.com/PNK
 
 ## Step 0 – Prepare
 
+**Check that you have this radio.** Front panel and the label on the radio's case:
+
+| Front | Label (part of it) |
+|---|---|
+| ![CD30 MP3 front](../images/cd30mp3/cd30mp3-front.jpg) | ![CD30 MP3 label](../images/cd30mp3/cd30mp3-label-id.jpg) |
+
+This guide was made with a **Delphi-Grundig CD30 MP3, 497 316 088 / GM 13289932, built 2008** – the same model EHU32 was developed on ([#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3711117011)).
+
 1. Have your **radio code** ready – some cars ask for it after the radio was unplugged.
 2. Build and test EHU32 on the desk first ([getting started](../getting-started.md#4-build--test-on-the-desk)). Only move it into the radio once it works.
 3. Pull the radio with the DIN release keys and unplug it. The empty bay:
@@ -41,6 +49,10 @@ Close-ups: [overview without labels](../images/cd30mp3/cd30mp3-top-overview.jpg)
 ---
 
 ## Step 1 – CAN: two wires to the TJA1041AT
+
+Find the chip: left of the blue "470" coil.
+
+![TJA1041AT, A5970D and SOT-223 on the CD30 MP3](../images/cd30mp3/cd30mp3-macro-annotated.jpg)
 
 ![TJA1041AT pinout on the CD30 MP3 board](../images/cd30mp3/cd30mp3-tja1041-pinout.jpg)
 
@@ -75,6 +87,7 @@ EHU32 needs 5 V. **Don't take it from a radio rail directly** – build your own
 
 | Try this point | Measure: radio ON | radio OFF (key out, wait 2 min) |
 |---|---|---|
+| **Tab of the SOT-223 "DA3664"** above the TJA1041AT (photo above) – most likely the "SOT-223" from the reference install ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)) | look for ~12 V | must be 0 V |
 | CD drive connector (#9), each pin | look for ~8 V | must be 0 V |
 | Tab of each SOT-223 regulator on the board | look for ~12 V | must be 0 V |
 | Output side of the blue "470" coil (#2) | note the value | note the value |
@@ -82,7 +95,7 @@ EHU32 needs 5 V. **Don't take it from a radio rail directly** – build your own
 
 **Use the first point that reads 8–14 V with the radio on and 0 V with it off.** Then do a crank test: radio on, start the engine – the voltage must stay above 7 V.
 
-> Tip for #2: you can calculate the A5970D's output without measuring. Read the two small resistors next to it and use `Vout = 1.235 V × (1 + R_top / R_bottom)` ([datasheet](../datasheets.md#regulators)).
+> The A5970D's output could also be calculated from the two resistors on its FB pin (`Vout = 1.235 V × (1 + R_top / R_bottom)`, [datasheet](../datasheets.md#regulators)) – but their codes aren't readable on the photos. Measure instead.
 
 Solder the 7805 tab to the radio's metal case – it gets warm.
 
@@ -94,11 +107,17 @@ Wire colours as in the reference install: **white = left, red = right, black = a
 
 **Option A – your car has an AUX socket in the console (easiest):** plug a 3.5 mm cable from the PCM5102 jack into it. Done, no soldering.
 
-**Option B – inside the radio:** the reference install solders to the radio's internal AUX vias. Their position on this board is not documented yet. To find them:
+**Option B – inside the radio:** the AUX input is on the radio's rear connector. The label on the radio's case shows where:
 
-1. Radio out of the car, multimeter on continuity (beep).
-2. Find the AUX pins on the rear connector (#7) – if your car has an AUX socket: beep from its tip/ring/sleeve to the harness, then to the radio's connector pins.
-3. Follow those pins into the board and pick the nearest via or pad.
+| Label on the case | Rear connector (same orientation – fuse on the right) |
+|---|---|
+| ![Connector pinout on the label](../images/cd30mp3/cd30mp3-label-pinout.jpg) | ![CD30 MP3 rear connector](../images/cd30mp3/cd30mp3-rear-connector.jpg) |
+
+- **AUX L, AUX R, AUX GND** are in the **small lower connector row**, right group.
+- The pins of that row go straight through to the board – solder your wires to the matching pins on the board, or to the AUX vias next to them (the reference install uses the vias, [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)).
+- ⚠️ **Measure first:** with the multimeter on continuity, confirm that the pin you picked really is AUX (e.g. beep to the car's AUX socket, or follow the trace into the board's audio section).
+
+Same label, also useful: **AR** (amplifier remote – 12 V only while the radio is on → [power option D](../power-supply.md#option-d--relay-on-the-ar-pin)), **CAN H / CAN L**, **+12V**, **GND** – all in the big upper block.
 
 **Avoid distortion:** the PCM5102 outputs up to 2.1 V, which can overdrive the CD30's AUX input. Set your phone to **50–80 % volume** and turn the radio's **Aux in volume** down a step if it still distorts.
 
@@ -124,11 +143,15 @@ Wire colours as in the reference install: **white = left, red = right, black = a
 
 ---
 
+## Photos of the reference install
+
+The EHU32 author's own CD30 MP3 install (7805, wires on the TJA1041 legs, AUX vias with white/black/red wires) is shown in [upstream issue #3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) – images "IMG_20240105_220551" and "cdaux". They can't be embedded here (GitHub-protected image links); open the comment to see them.
+
 ## Help wanted
 
 Missing to make this guide complete – see the [research to-do](../research-todo.md):
 
-- [ ] Photo of the board's bottom side
-- [ ] Voltages at the power candidates (radio on/off)
-- [ ] Position of the AUX vias
-- [ ] Orientation check of the TJA1041AT (pin 3 / pin 10) on a second board
+- [ ] Voltages at the power candidates, especially the DA3664 tab (radio on/off)
+- [ ] Which board pins/vias belong to AUX L/R/GND (continuity check)
+- [ ] Photo of the board's bottom side (needs the metal bottom plate removed)
+- [ ] Orientation check of the TJA1041AT (pin 3 / pin 10)

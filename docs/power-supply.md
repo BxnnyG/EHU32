@@ -89,7 +89,7 @@ Plug a 5 V USB car charger into the 12 V socket and power the ESP32 via USB. Per
 
 The radio's **AR** pin (amplifier remote) has 12 V only while the radio is on. Use it to switch a small 12 V relay, and power option A or B through that relay ([#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3255235880)).
 
-Find the AR pin on your harness: radio on → ~12 V, radio off → 0 V.
+Find the AR pin on your harness: radio on → ~12 V, radio off → 0 V. On the CD30 MP3 the label on the radio's case shows where it is ([photo](images/cd30mp3/cd30mp3-label-pinout.jpg)).
 
 ---
 

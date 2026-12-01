@@ -53,8 +53,8 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | # | Point | ON | OFF | SLEEP | Notes | Status |
 |---|---|---|---|---|---|---|
 | M4 | Output side of the blue 47 µH inductor ([#2 in photo](images/cd30mp3/cd30mp3-top-annotated.jpg)) | | | | | ⬜ |
-| M5 | A5970D resistor values on FB pin (photo + values) → compute Vout with A2 | – | – | – | | ⬜ |
-| M6 | Each SOT-223 tab on the board (photo with numbers) | | | | | ⬜ |
+| M5 | A5970D resistor values on FB pin (photo + values) → compute Vout with A2 | – | – | – | resistor codes not readable on the photos → use M4 instead | ✖️ |
+| M6 | Each SOT-223 tab on the board – start with **"DA3664"** above the TJA1041AT ([photo](images/cd30mp3/cd30mp3-macro-annotated.jpg)) | | | | | ⬜ |
 | M7 | CD mechanism connector ([#9](images/cd30mp3/cd30mp3-top-annotated.jpg)) – all pins vs. chassis | | | | look for ~8 V | ⬜ |
 | M8 | Large electrolytic next to the toroid ([#8](images/cd30mp3/cd30mp3-top-annotated.jpg)) | | | | permanent or switched? | ⬜ |
 | M9 | Crank test on the chosen point: ON + start engine, min voltage | | – | – | 7805 needs ≥ 7 V | ⬜ |
@@ -63,14 +63,14 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 
 | # | What | How | Result | Status |
 |---|---|---|---|---|
-| M10 | AUX pins on the rear connector | if the car has an AUX jack: continuity from jack tip/ring/sleeve to the radio harness (radio unplugged) | | ⬜ |
+| M10 | AUX pins on the rear connector | position known from the radio label ([photo](images/cd30mp3/cd30mp3-label-pinout.jpg)): small lower row, right group. Still to do: confirm by continuity | | 🔄 |
 | M11 | AUX vias on the PCB | continuity from the rear-connector AUX pins into the board; mark the nearest vias/pads | | ⬜ |
 
 ### Switched outputs & current
 
 | # | What | How | Result | Status |
 |---|---|---|---|---|
-| M12 | AR (amp remote) pin | find the pin on the harness: ON ≈ 12 V, OFF = 0 V | | ⬜ |
+| M12 | AR (amp remote) pin | position known from the label (big block, top right). Still to do: radio ON ≈ 12 V, OFF = 0 V | | 🔄 |
 | M13 | EHU32 running current | multimeter (mA) in series with the 5 V supply, music playing | | ⬜ |
 | M14 | EHU32 standby current | same, radio OFF → SLEEP (if powered permanently) | | ⬜ |
 
@@ -78,10 +78,10 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 
 | # | What | Status |
 |---|---|---|
-| P1 | Bottom side of the CD30 MP3 board, whole board, sharp, straight from above | ⬜ |
-| P2 | Close-up of the rear connector area, both sides, with pin numbers readable if printed | ⬜ |
-| P3 | Close-up of each SOT-223 and the A5970D area (resistor markings readable) | ⬜ |
-| P4 | Radio label (GM part number, Delphi/Grundig number, date) | ⬜ |
+| P1 | Bottom side of the CD30 MP3 board – it is covered by a metal plate, which has to come off first | ⬜ |
+| P2 | Close-up of the rear connector area | ✅ [photo](images/cd30mp3/cd30mp3-rear-connector.jpg) |
+| P3 | Close-up of each SOT-223 and the A5970D area | ✅ [photo](images/cd30mp3/cd30mp3-macro-annotated.jpg) (resistor codes not readable) |
+| P4 | Radio label (GM part number, Delphi/Grundig number, date) | ✅ [ID](images/cd30mp3/cd30mp3-label-id.jpg), [connector pinout](images/cd30mp3/cd30mp3-label-pinout.jpg) |
 
 ---
 
@@ -90,4 +90,5 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | Date | Change |
 |---|---|
 | 2026-11-30 | List created |
+| 2026-12-01 | 46 photos received (CD30 MP3 497 316 088 / GM 13289932, 2008). Published 5 cropped photos without metadata, serial numbers or barcodes. The label shows the rear connector pinout (AUX L/R/GND, AR, CAN, +12 V, GND); SOT-223 "DA3664" identified as power candidate. |
 | 2026-11-30 | A1–A11 datasheets received; TJA1041A/TJA1043 pinout confirmed (CANH 13, CANL 12), A5970D Vout formula added, ESP32 not 5 V tolerant confirmed, SN65HVD230 Rs logic confirmed, PCM5102A pin functions/load confirmed; corrected the wrong claim that TJA1043 has a different pinout |
