@@ -2,16 +2,16 @@
 
 [← Docs index](README.md)
 
-**Confidence legend:** ✅ maintainer / verified by us · 🟡 community · ⚠️ our note.
+**What you'll do:** get the EHU32 firmware onto the ESP32 – either a ready file (easy) or built yourself.
 
 ---
 
 ## Option 1: flash a release binary (no IDE)
 
-Upstream publishes ready binaries with a `ProgramESP32.bat` (esptool) on the [Releases page](https://github.com/PNKP237/EHU32/releases). ✅
+Upstream publishes ready binaries with a `ProgramESP32.bat` (esptool) on the [Releases page](https://github.com/PNKP237/EHU32/releases).
 
-- If esptool reports a chip-ID error, re-extract the zip and retry. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1))
-- Newer scripts are two-stage (erase + flash): hold **BOOT** when asked, twice. ✅ ([#18](https://github.com/PNKP237/EHU32/issues/18#issuecomment-3666486019))
+- If esptool reports a chip-ID error, re-extract the zip and retry. ([#1](https://github.com/PNKP237/EHU32/issues/1))
+- Newer scripts are two-stage (erase + flash): hold **BOOT** when asked, twice. ([#18](https://github.com/PNKP237/EHU32/issues/18#issuecomment-3666486019))
 - Linux/macOS: the same with `esptool.py` (`erase_flash`, then `write_flash` with the offsets from the `.bat`).
 
 ⚠️ The **release binaries are upstream builds** – they use the SSID `EHU32-OTA`, not the per-device SSID of this fork (see [OTA](#ota-update)).
@@ -24,7 +24,7 @@ Upstream publishes ready binaries with a `ProgramESP32.bat` (esptool) on the [Re
 
 | Component | Version |
 |---|---|
-| ESP32 Arduino core | **2.0.17** – newer cores make CAN unstable ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-3106023655)). **Not 3.x.** |
+| ESP32 Arduino core | **2.0.17** – newer cores make CAN unstable ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-3106023655)). **Not 3.x.** |
 | ESP32-A2DP | 1.8.7 |
 | arduino-audio-tools | 1.1.1 |
 | Board | **ESP32 Dev Module** (classic ESP32 only) |
@@ -38,19 +38,19 @@ Upstream publishes ready binaries with a `ProgramESP32.bat` (esptool) on the [Re
 | Arduino Runs On | Core 1 |
 | Core Debug Level | None |
 
-Measured by us with arduino-cli and the exact versions above: the sketch is **1 800 297 bytes = 91 %** of the Minimal-SPIFFS app partition (default 1.2 MB partition → "Sketch too big"). ✅
+Measured by us with arduino-cli and the exact versions above: the sketch is **1 800 297 bytes = 91 %** of the Minimal-SPIFFS app partition (default 1.2 MB partition → "Sketch too big").
 
 ### About the `sdkconfig` edit in the README
 
 The upstream README asks you to edit `…/esp32/<version>/tools/sdk/esp32/sdkconfig` (`CONFIG_TWAI_ISR_IN_IRAM=y`, `CONFIG_TWAI_ERRATA_FIX_TX_INTR_LOST=n`).
 
-**We tested this and it has no effect on the build with Arduino core 2.0.17:** ✅ (verified)
+**We tested this and it has no effect on the build with Arduino core 2.0.17:** (verified)
 
 - `platform.txt` never references that file; the compiler uses the pre-generated `sdkconfig.h` instead.
 - The TWAI driver is **precompiled** in `libdriver.a`; its ISR sits in flash (`.text`), not IRAM.
 - Building the same sketch with and without the edit produces a **byte-identical `.bin`** (md5 equal).
 
-So: doing the edit doesn't hurt, skipping it changes nothing. Real effect would require rebuilding the ESP-IDF libraries (e.g. with `esp32-arduino-lib-builder` or a pure ESP-IDF/PlatformIO build). Whether the maintainer's release binaries were built that way is unknown. ⚠️
+So: doing the edit doesn't hurt, skipping it changes nothing. Real effect would require rebuilding the ESP-IDF libraries (e.g. with `esp32-arduino-lib-builder` or a pure ESP-IDF/PlatformIO build). Whether the upstream release binaries were built that way is unknown.
 
 ### Debug output
 
@@ -61,10 +61,10 @@ Uncomment `#define DEBUG` in `src/EHU32.ino` → serial log at **921600 baud** (
 ## First boot
 
 1. Radio on (ignition not required), display running.
-2. EHU32 needs ~**30–40 s** to probe display/modules and save the result. Don't press buttons. ✅
+2. EHU32 needs ~**30–40 s** to probe display/modules and save the result. Don't press buttons.
 3. "Bluetooth on / Waiting for connection..." → pair `EHU32`.
 
-Bluetooth only starts once EHU32 sees the radio talking to the display on CAN. No CAN → no Bluetooth device. ✅
+Bluetooth only starts once EHU32 sees the radio talking to the display on CAN. No CAN → no Bluetooth device.
 
 ---
 
@@ -100,6 +100,6 @@ Bluetooth only starts once EHU32 sees the radio talking to the display on CAN. N
 
 | Symptom | Fix |
 |---|---|
-| Phone doesn't auto-reconnect | Remove EHU32 on the phone, hold **9** for ~10 s, pair again. Still broken → reflash with **full erase**. ✅ ([#18](https://github.com/PNKP237/EHU32/issues/18)) |
-| Strange behaviour after moving EHU32 to another car | v0.9.4+ saves the learned display IDs – factory reset (hold 9) or erase flash. ✅ ([#20](https://github.com/PNKP237/EHU32/issues/20)) |
-| "Core dump data check failed" in the log | normal if the board never crashed. ✅ ([#4](https://github.com/PNKP237/EHU32/issues/4)) |
+| Phone doesn't auto-reconnect | Remove EHU32 on the phone, hold **9** for ~10 s, pair again. Still broken → reflash with **full erase**. ([#18](https://github.com/PNKP237/EHU32/issues/18)) |
+| Strange behaviour after moving EHU32 to another car | v0.9.4+ saves the learned display IDs – factory reset (hold 9) or erase flash. ([#20](https://github.com/PNKP237/EHU32/issues/20)) |
+| "Core dump data check failed" in the log | normal if the board never crashed. ([#4](https://github.com/PNKP237/EHU32/issues/4)) |

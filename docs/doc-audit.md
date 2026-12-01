@@ -11,9 +11,9 @@ The previous `docs/` (15 files, mostly AI-generated) looked complete but contain
 | Problem | Example | Fixed in |
 |---|---|---|
 | **Contradictory CAN pins** | `can-bus-connection.md`: Quadlock A3/A8 · `radio-specific-notes.md`: Quadlock C2/C3 – neither sourced | removed; replaced by verifiable points + measuring procedure ([wiring](wiring.md)) |
-| **Wrong jumper explanation** | "H3L = I²S format" – H3L is XSMT (mute), driven by GPIO23 | [wiring](wiring.md#pcm5102a-jumpers) |
+| **Wrong jumper explanation** | "H3L = I²S format" – H3L is XSMT (mute), driven by GPIO23 | [wiring](wiring.md#step-1--set-the-pcm5102a-jumpers) |
 | **Invented hardware** | "CD30 USB port", "7805/LM1117 on the CD30 PCB", AUX on "Quadlock C17/18/19" – unsourced | removed; CD30 guide built from real photos |
-| **Wrong sleep behaviour** | "wakes every few seconds", "a few µA" | code only wakes on CAN activity (ext0 on GPIO4); real standby of a DevKit stack is mA ([power](power-supply.md#battery-drain--what-standby-really-costs)) |
+| **Wrong sleep behaviour** | "wakes every few seconds", "a few µA" | code only wakes on CAN activity (ext0 on GPIO4); real standby of a DevKit stack is mA ([power](power-supply.md#why-not-the-obd-socket-pin-16)) |
 | **Stale OTA info** | SSID `EHU32-OTA` everywhere, but this fork's code uses `EHU32-XXXX` + OTA password | [firmware](firmware.md#ota-update) |
 | **Status contradictions** | DVD90 "in progress" in one file, "confirmed identical" in another | [radios](radios/README.md) |
 | **Typos copied from upstream** | "TDA104x/TDA1050" transceivers – those are **TJA**104x/TJA1050 | fixed |

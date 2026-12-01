@@ -1,138 +1,134 @@
-# CD30 / CD30 MP3 – internal installation
+# CD30 / CD30 MP3 – install EHU32 inside the radio
 
 [← Radio overview](README.md) · [← Docs index](../README.md)
 
-**Confidence legend:** ✅ confirmed by the upstream maintainer · 🟡 community report · ⚠️ derived by us from photos/datasheets – **verify with a multimeter before soldering**.
+**What you'll do:** connect EHU32 to the radio's own CAN chip, its power supply and its AUX input, so everything sits invisibly inside the radio and switches on and off with it.
 
-| | |
-|---|---|
-| Maker | Delphi-Grundig (maintainer's reference unit: 497 316 088, built 2008) ✅ |
-| Cars (seen in the issues) | Astra H, Corsa D, Vectra C |
-| AUX | factory AUX input (menu "Aux in volume" exists) |
-| CAN transceiver on board | **NXP TJA1041AT** ✅ (CD40USB uses TJA1043A 🟡) |
-| Maintainer's install | 7805 inside the radio, CAN on TJA1041 legs, audio on internal AUX vias ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)) |
+**Time:** 2–3 hours · **Skill:** fine soldering on SMD chip legs · **You need:** multimeter, fine-tip soldering iron, flux, thin flexible wire (0.14 mm² / AWG26), kapton tape or hot glue, DIN radio release keys.
 
-The CD30MP3 is the maintainer's second test radio, so it is well supported in firmware. What was missing so far is a **photo-based guide** – this page starts one, using photos of a CD30 MP3 board (PCB marking `28133812 B`).
+> **Not comfortable soldering on chip legs?** Use the [external install](../getting-started.md#route-1-external-no-soldering-in-the-radio) instead – OBD socket + AUX socket, no radio disassembly. It works with the CD30 MP3 just as well.
+
+Sources for everything on this page: upstream issues [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) (reference install by the EHU32 author), [#15](https://github.com/PNKP237/EHU32/issues/15), [#21](https://github.com/PNKP237/EHU32/issues/21), [#23](https://github.com/PNKP237/EHU32/issues/23), the [datasheets](../datasheets.md) and photos of a CD30 MP3 board (marking `28133812 B`).
 
 ---
 
-## 0. Before you start
+## Step 0 – Prepare
 
-- Get the radio code / make sure you have it – unplugging the battery or radio may ask for it on some cars.
-- Remove the radio with DIN release keys. The empty bay looks like this:
+1. Have your **radio code** ready – some cars ask for it after the radio was unplugged.
+2. Build and test EHU32 on the desk first ([getting started](../getting-started.md#4-build--test-on-the-desk)). Only move it into the radio once it works.
+3. Pull the radio with the DIN release keys and unplug it. The empty bay:
 
-  ![Astra H radio bay](../images/cd30mp3/astra-h-radio-bay.jpg)
+   ![Astra H radio bay](../images/cd30mp3/astra-h-radio-bay.jpg)
 
-- **Decide first** whether you need to open the radio at all: the [external install](../getting-started.md#route-1-external-no-soldering-in-the-radio) (OBD + AUX socket) works on CD30MP3 too.
-
----
-
-## 1. Board overview
+4. Remove the radio's top cover. You now see this board:
 
 ![CD30 MP3 top side, annotated](../images/cd30mp3/cd30mp3-top-annotated.jpg)
 
-| # | Part | What it is | Relevance |
-|---|---|---|---|
-| 1 | **NXP TJA1041AT** (SO-14) | MS-CAN transceiver | **CAN tap point** ✅ |
-| 2 | ST **A5970D** (SO-8) + Schottky diode + 47 µH inductor ("470") | on-board step-down converter (4–36 V in, ≤ 1 A) ✅ datasheet | candidate supply rail – output voltage set by resistors, **measure** ⚠️ |
-| 3 | NXP SAF77xx (QFP) | radio DSP (a commenter names SAF7730HV on CD30 🟡) | – |
-| 4 | NEC µPD70F33x5 (V850 family) | main microcontroller ⚠️ | – |
-| 5 | NXP tuner IC + crystal | FM/AM tuner | – |
-| 6 | antenna sockets | | – |
-| 7 | rear connectors | harness / Quadlock | – |
-| 8 | toroid choke + large electrolytic | supply input filter ⚠️ | – |
-| 9 | CD mechanism connector | | – |
-| 10 | front panel flat-flex | | – |
+| # | Part | You need it for |
+|---|---|---|
+| **1** | **TJA1041AT** CAN chip | **Step 1 – CAN** |
+| **2** | A5970D regulator + blue "470" coil | Step 2 – power (candidate) |
+| 3 | NXP DSP chip | – |
+| 4 | NEC microcontroller | – |
+| 5, 6 | tuner, antenna sockets | – |
+| 7 | rear connectors (harness) | Step 3 – audio |
+| **8** | orange ring coil + big capacitor | Step 2 – power (candidate) |
+| 9 | CD drive connector | Step 2 – power (candidate) |
+| 10 | front panel ribbon cable | – |
 
-Unannotated overview: [cd30mp3-top-overview.jpg](../images/cd30mp3/cd30mp3-top-overview.jpg) · close-up of #2: [cd30mp3-a5970d-detail.jpg](../images/cd30mp3/cd30mp3-a5970d-detail.jpg)
+Close-ups: [overview without labels](../images/cd30mp3/cd30mp3-top-overview.jpg) · [A5970D area](../images/cd30mp3/cd30mp3-a5970d-detail.jpg)
 
 ---
 
-## 2. CAN bus
-
-The maintainer solders MS-CAN *"directly to the legs of TJA1041"*. ✅
+## Step 1 – CAN: two wires to the TJA1041AT
 
 ![TJA1041AT pinout on the CD30 MP3 board](../images/cd30mp3/cd30mp3-tja1041-pinout.jpg)
 
-| TJA1041A pin | Signal | → transceiver module |
+**Solder:**
+
+| Wire from your CAN module | to TJA1041AT leg |
+|---|---|
+| **CANH** | **pin 13** (2nd leg from the top on the right side in the photo) |
+| **CANL** | **pin 12** (3rd leg from the top on the right side) |
+
+**Before you solder – check the chip orientation (2 minutes):**
+
+1. Plug the radio back in, switch it on.
+2. Black probe on the metal case. Red probe on **pin 3** → must show **about 5 V**.
+3. Red probe on **pin 10** → must show **about 12 V** (battery voltage).
+4. Both match? The photo orientation is correct – solder to 13 and 12. They don't match? Stop and post a photo of your board.
+
+**Solder tips:** tin the wire end, add flux to the leg, touch briefly. Fix the wires with kapton tape or a dot of hot glue right next to the chip – a pulled wire rips the leg's pad off the board.
+
+**Test:** radio on, both pins 12 and 13 show **about 2.5 V** against the case.
+
+---
+
+## Step 2 – Power: build a 5 V supply from the radio
+
+EHU32 needs 5 V. **Don't take it from a radio rail directly** – build your own 5 V from a voltage that switches with the radio:
+
+1. Build the [7805 supply](../power-supply.md#option-a--7805-inside-the-radio-recommended): 7805 (TO-220) with 470 µF + 100 nF at the input, 1000 µF + 100 nF at the output, 220 µF on the PCM5102 board.
+2. Feed it from a point that has **8–14 V while the radio is on and 0 V when it's off.**
+
+**Finding that point** (not yet confirmed on this board – please help, see [to-do](../research-todo.md)):
+
+| Try this point | Measure: radio ON | radio OFF (key out, wait 2 min) |
 |---|---|---|
-| **13** | **CANH** | `CANH` |
-| **12** | **CANL** | `CANL` |
+| CD drive connector (#9), each pin | look for ~8 V | must be 0 V |
+| Tab of each SOT-223 regulator on the board | look for ~12 V | must be 0 V |
+| Output side of the blue "470" coil (#2) | note the value | note the value |
+| Big capacitor next to the ring coil (#8) | ~12 V | if still 12 V → **permanent**, don't use |
 
-✅ Pin numbers checked against the NXP TJA1041A datasheet (SO-14: 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 EN, 7 INH, 8 ERR, 9 WAKE, 10 VBAT, 11 SPLIT, 12 CANL, 13 CANH, 14 STB) – see [datasheet facts](../datasheets.md#can-transceivers-inside-the-radios). ⚠️ The **orientation** in the photo was read from the chip marking. **Verify before soldering:**
+**Use the first point that reads 8–14 V with the radio on and 0 V with it off.** Then do a crank test: radio on, start the engine – the voltage must stay above 7 V.
 
-0. Radio on: **pin 3 ≈ 5 V** (VCC) and **pin 10 ≈ battery voltage** (VBAT). If that matches, the orientation is right.
+> Tip for #2: you can calculate the A5970D's output without measuring. Read the two small resistors next to it and use `Vout = 1.235 V × (1 + R_top / R_bottom)` ([datasheet](../datasheets.md#regulators)).
 
-1. Radio out of the car: follow the trace from the pad to the rear connector (continuity mode). In the car, the matching harness pin must have continuity to OBD pin 3 (CANH) / 11 (CANL).
-2. Radio running: both pins ≈ 2.5 V to ground.
-
-Use **thin flexible wire** and strain-relieve it (hot glue/kapton). Pulling on a wire soldered to an SO-14 leg will lift the pad.
-
-Alternative without touching the board: OBD pin 3/11 ([wiring](../wiring.md#where-to-connect-can-h--can-l)).
+Solder the 7805 tab to the radio's metal case – it gets warm.
 
 ---
 
-## 3. Power
+## Step 3 – Audio: connect the DAC output
 
-The maintainer names two options for the CD30 family ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)):
+Wire colours as in the reference install: **white = left, red = right, black = audio ground.**
 
-- **switched 12 V** on *"the tab of this large SOT-223 package on the right"*, or
-- **the 8 V rail powering the CD drive**,
+**Option A – your car has an AUX socket in the console (easiest):** plug a 3.5 mm cable from the PCM5102 jack into it. Done, no soldering.
 
-feeding a 7805 with 470 µF + 100 nF in, 1000 µF + 100 nF out, and 220 µF on the PCM5102 board → [power-supply.md, option A](../power-supply.md#option-a--7805-inside-the-radio-recommended).
+**Option B – inside the radio:** the reference install solders to the radio's internal AUX vias. Their position on this board is not documented yet. To find them:
 
-⚠️ **Not yet located on these photos.** The SOT-223 he refers to is not clearly identifiable on the top side, and the A5970D buck (#2) output voltage is unknown. Before tapping anything, measure with the procedure in [power-supply.md → measuring a tap point](../power-supply.md#measuring-a-candidate-tap-point-any-radio). Good candidates to probe:
+1. Radio out of the car, multimeter on continuity (beep).
+2. Find the AUX pins on the rear connector (#7) – if your car has an AUX socket: beep from its tip/ring/sleeve to the harness, then to the radio's connector pins.
+3. Follow those pins into the board and pick the nearest via or pad.
 
-| Candidate | Expectation ⚠️ |
+**Avoid distortion:** the PCM5102 outputs up to 2.1 V, which can overdrive the CD30's AUX input. Set your phone to **50–80 % volume** and turn the radio's **Aux in volume** down a step if it still distorts.
+
+---
+
+## Step 4 – Mount and close
+
+1. Remove the pin headers from the modules and glue them flat on cardboard or perfboard – or use a 3D-printed case. **Nothing may touch the radio board.**
+2. Route the antenna **out of the metal case** (e.g. through a slot in the front panel) – inside the case Bluetooth range collapses.
+3. Check with the multimeter that nothing is shorted, then close the radio.
+4. First start: radio on, **wait 30–40 s**, then pair `EHU32` and select AUX.
+
+---
+
+## Using EHU32 with a CD30 MP3
+
+| You want to… | Do this |
 |---|---|
-| Output side of the 47 µH inductor (#2) / its output capacitor | a regulated rail – could be 5 V, 8 V or 3.3 V |
-| Tabs of the SOT-223 regulators on the board | switched 12 V or a regulated rail |
-| CD mechanism connector (#9) supply pins | CD drive rail (~8 V) |
-
-**Computing the A5970D output without power** ✅ (datasheet): the output voltage is set by a divider on **FB = pin 5**: `Vout = 1.235 V × (1 + R_top / R_bottom)` (R_top from the output to FB, R_bottom from FB to GND). Read the two resistor codes next to the chip (photo P3 in the [research to-do](../research-todo.md)) and you know the rail before measuring.
-
-**Do not** take the 5 V for EHU32 directly from a radio rail unless you know that rail's spare capacity – the ESP32 adds ~180 mA. Feeding your own 7805 from 8/12 V is the safe pattern.
-
-> If you measure these points, please send the values + photo (see [CONTRIBUTING](../../CONTRIBUTING.md)). That turns this section from ⚠️ into ✅.
+| change bass/treble/balance | press **SOUND twice** (the first press is swallowed by EHU32) |
+| open the audio menu when it seems locked | hold **9** for 1 s (EHU32 stops writing to the screen), then open the menu |
+| fix ◀ ▶ buttons on the radio skipping the wrong way | some CD30 MP3 units are wired reversed – use the "reverse" test build from [#15](https://github.com/PNKP237/EHU32/issues/15) |
+| fix FM not working after the install | check the antenna plug and look for cracked solder joints – EHU32 doesn't touch the tuner |
 
 ---
 
-## 4. Audio (AUX)
+## Help wanted
 
-Maintainer: *"audio is soldered to the internal AUX vias"* – white = left, black = audio ground, red = right. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)) His photo ("cdaux") is attached to that comment; the vias are **not visible on the photos above** (likely near the rear connector or on the bottom side) ⚠️.
+Missing to make this guide complete – see the [research to-do](../research-todo.md):
 
-Options:
-
-1. **Internal vias** (as maintainer) – find the AUX L/R traces from the harness connector with continuity mode.
-2. **Car's AUX socket / harness** – if your car has the AUX jack in the console, simply plug a 3.5 mm cable from the PCM5102 jack into it. No radio opening needed.
-
-**Level / clipping:** PCM5102 at full scale outputs **2.1 Vrms** ✅ (datasheet). A community fork measured that this overdrives the CD30 AUX input stage and calibrated to −6 dB (~1.05 Vrms). 🟡 ([#23](https://github.com/PNKP237/EHU32/issues/23#issuecomment-5464918079)) Until that lands upstream: keep the phone at ~50–80 % volume and/or lower **Aux in volume** in the radio's audio menu. ✅ ([#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4077186708))
-
----
-
-## 5. CD30MP3 quirks
-
-| Quirk | Fix |
-|---|---|
-| Bass/treble/balance menu doesn't open | Press **SOUND twice** – EHU32 has to block the first message before it knows its content ✅ |
-| Audio menu locked, buttons unresponsive (seen with BID) | Hold **9** for ~1 s (screen writes off), then open the menu ✅ ([#15](https://github.com/PNKP237/EHU32/issues/15)) |
-| Multimedia ◀ ▶ buttons on the radio reversed / not skipping | Some CD30MP3 variants wire them reversed; beta builds exist in [#15](https://github.com/PNKP237/EHU32/issues/15) ✅ |
-| CD30MP3 sleeping (CAN 0x501 byte 3 = 0x18) | EHU32 shuts Bluetooth down and restarts → deep sleep ✅ (code) |
-| FM dead / stuck searching after work in the radio | Check antenna plug and cracked solder joints – not EHU32 ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3)) |
-
----
-
-## 6. Mounting inside
-
-- Remove the header pins from the modules and glue them flat on cardboard/perfboard, or use a 3D-printed enclosure – nothing may touch the radio PCB. ✅ (wiki) 🟡 ([#16](https://github.com/PNKP237/EHU32/issues/16))
-- Antenna **outside** the steel cage (e.g. through a slot in the front panel). ✅
-- Re-check for shorts with a multimeter before plugging the radio back in.
-
----
-
-## Missing data (help wanted)
-
-- [ ] Bottom-side photos of the CD30 MP3 PCB
-- [ ] Measured voltages at the candidate power points (radio on/off)
-- [ ] Location of the internal AUX vias on this board revision
-- [ ] Confirm TJA1041AT pins 12/13 by continuity to OBD 3/11
+- [ ] Photo of the board's bottom side
+- [ ] Voltages at the power candidates (radio on/off)
+- [ ] Position of the AUX vias
+- [ ] Orientation check of the TJA1041AT (pin 3 / pin 10) on a second board
