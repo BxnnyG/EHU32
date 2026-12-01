@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="DejaVu Sans, Arial, sans-serif" font-size="14">
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="380" y="32" text-anchor="middle" font-size="19" font-weight="bold" fill="#111">OBD-II socket in the car – which pins EHU32 uses</text>
+  <text x="380" y="54" text-anchor="middle" font-size="12" fill="#555">Looking at the socket under the dashboard. The pin numbers are also molded into the plastic – go by those.</text>
+
+  <!-- trapezoid housing -->
+  <path d="M85 80 H555 L540 250 H100 Z" fill="#374151" stroke="#111" stroke-width="3"/>
+  <g font-size="13" text-anchor="middle">
+    <!-- top row 1..8 -->
+    <g fill="#9ca3af">
+      <rect x="125" y="110" width="34" height="34" rx="4"/><rect x="175" y="110" width="34" height="34" rx="4"/>
+      <rect x="275" y="110" width="34" height="34" rx="4"/><rect x="325" y="110" width="34" height="34" rx="4"/>
+      <rect x="375" y="110" width="34" height="34" rx="4"/><rect x="425" y="110" width="34" height="34" rx="4"/><rect x="475" y="110" width="34" height="34" rx="4"/>
+    </g>
+    <rect x="225" y="110" width="34" height="34" rx="4" fill="#2563eb"/>
+    <!-- bottom row 9..16 -->
+    <g fill="#9ca3af">
+      <rect x="145" y="185" width="34" height="34" rx="4"/><rect x="195" y="185" width="34" height="34" rx="4"/>
+      <rect x="295" y="185" width="34" height="34" rx="4"/><rect x="345" y="185" width="34" height="34" rx="4"/>
+      <rect x="395" y="185" width="34" height="34" rx="4"/><rect x="445" y="185" width="34" height="34" rx="4"/>
+    </g>
+    <rect x="245" y="185" width="34" height="34" rx="4" fill="#2563eb"/>
+    <rect x="495" y="185" width="34" height="34" rx="4" fill="#9ca3af"/>
+    <g fill="#111" font-weight="bold">
+      <text x="142" y="132">1</text><text x="192" y="132">2</text><text x="242" y="132" fill="#fff">3</text><text x="292" y="132">4</text>
+      <text x="342" y="132">5</text><text x="392" y="132">6</text><text x="442" y="132">7</text><text x="492" y="132">8</text>
+      <text x="162" y="207">9</text><text x="212" y="207">10</text><text x="262" y="207" fill="#fff">11</text><text x="312" y="207">12</text>
+      <text x="362" y="207">13</text><text x="412" y="207">14</text><text x="462" y="207">15</text><text x="512" y="207">16</text>
+    </g>
+  </g>
+
+  <!-- legend -->
+  <rect x="580" y="96" width="22" height="22" rx="4" fill="#2563eb"/>
+  <text x="610" y="113" font-weight="bold" fill="#1e3a8a">Pin 3 → CAN-H</text>
+  <rect x="580" y="134" width="22" height="22" rx="4" fill="#2563eb"/>
+  <text x="610" y="151" font-weight="bold" fill="#1e3a8a">Pin 11 → CAN-L</text>
+  <text x="580" y="190" font-size="12" fill="#374151">These two go to CANH / CANL</text>
+  <text x="580" y="206" font-size="12" fill="#374151">of your CAN module.</text>
+  <text x="580" y="236" font-size="12" fill="#374151">All other pins: leave free.</text>
+
+  <text x="40" y="290" font-size="13" fill="#111">Using an OBD <tspan font-weight="bold">plug</tspan> (male) instead of wiring behind the socket? Its face is mirrored –</text>
+  <text x="40" y="310" font-size="13" fill="#111">use the numbers molded into the plug, not the position in this picture.</text>
+  <text x="40" y="336" font-size="12" fill="#555">Pin 16 is permanent +12 V – don't use it to power EHU32 (it would drain the battery, see power-supply.md).</text>
+</svg>

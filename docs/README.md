@@ -17,15 +17,13 @@
 | review these docs | [Documentation audit](doc-audit.md) |
 | want to help with measurements/datasheets | [Research to-do](research-todo.md) |
 
-## How to read the markers
+## How these pages are written
 
-| Marker | Meaning |
-|---|---|
-| ✅ | confirmed by the upstream maintainer, by the source code, or verified by a test |
-| 🟡 | reported by community members, not confirmed by the maintainer |
-| ⚠️ | derived by us (photos, datasheets, reasoning) – **measure before you solder** |
+- **Guides** (getting started, wiring, power, radio guides, troubleshooting) tell you what to do, step by step. The links in brackets show where a fact comes from.
+- **⚠️ "measure first"** marks a step that isn't confirmed on every unit yet – check it with the multimeter before you solder.
+- **Reference pages** ([knowledge base](knowledge-base.md), [datasheet facts](datasheets.md), [CAN reference](can-and-displays.md)) collect the background and sources.
 
-Each claim links to the issue comment it comes from. If you find something wrong, send a pull request with a photo or measurement (issues are disabled on this fork; hardware findings are also welcome in the [upstream issue tracker](https://github.com/PNKP237/EHU32/issues)) – see [CONTRIBUTING](../CONTRIBUTING.md#how-to-contribute-documentation).
+Found something wrong? Send a pull request with a photo or measurement (issues are disabled on this fork; hardware findings are also welcome in the [upstream issue tracker](https://github.com/PNKP237/EHU32/issues)) – see [CONTRIBUTING](../CONTRIBUTING.md#how-to-contribute-documentation).
 
 ## Images
 
@@ -34,5 +32,6 @@ Each claim links to the issue comment it comes from. If you find something wrong
 | [wiring-overview.svg](images/wiring-overview.svg) | ESP32 ↔ PCM5102 ↔ CAN transceiver ↔ car |
 | [power-7805.svg](images/power-7805.svg) | recommended 7805 supply with capacitor values |
 | [pcm5102-jumpers.svg](images/pcm5102-jumpers.svg) | H1L–H4L jumper settings |
+| [obd2-socket.svg](images/obd2-socket.svg) | OBD socket – which two pins to use |
 | [cd30mp3/](images/cd30mp3/) | annotated CD30 MP3 board photos |
 | [../EHU32_wiring.pdf](../EHU32_wiring.pdf) | original upstream wiring drawing |

@@ -2,15 +2,13 @@
 
 [← Radio overview](README.md) · [← Docs index](../README.md)
 
-**Confidence legend:** ✅ maintainer · 🟡 community · ⚠️ our note.
-
 ---
 
 ## CDC40 Opera
 
-**Not supported by the v0.9.5 firmware in this repo.**
+**Status: doesn't work with firmware v0.9.5.** Support is being developed for the upcoming ESP-IDF version of EHU32. The notes below are for developers.
 
-The CDC40 has no classic AUX. Its optional **DAB45 module** sits on MS-CAN and, when present, makes the radio open an analogue audio input. Emulating the DAB box over CAN opens that input for EHU32. 🟡 ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-3707340115))
+The CDC40 has no classic AUX. Its optional **DAB45 module** sits on MS-CAN and, when present, makes the radio open an analogue audio input. Emulating the DAB box over CAN opens that input for EHU32. ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-3707340115))
 
 Frames (originally by *salakala*, diagnostics.org.uk; posted in [#19](https://github.com/PNKP237/EHU32/issues/19)):
 
@@ -21,21 +19,21 @@ Frames (originally by *salakala*, diagnostics.org.uk; posted in [#19](https://gi
 | AUX off | `0x562` | `05 E3 05 01 10 10 00 00` | on entering DAB mode |
 | AUX on | `0x562` | `05 E3 05 01 0F 10 00 00` | on entering DAB mode |
 
-Maintainer's findings (Aug 2026) ✅ ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-5246170493)):
+Findings so far ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-5246170493)):
 
 - Emulation "mostly working" on a Blaupunkt CDC40 Opera. Send presence **~every 500 ms** and the signal frame **~every 4 s**, and **only while in DAB mode** – stop when leaving it.
-- **Delphi CDC40:** works, but audio is very quiet via the DAB input. Maintainer gave up on that route; only alternative is forcing the DSP over I²C like the CD30MP3 does for AUX.
+- **Delphi CDC40:** works, but audio is very quiet via the DAB input. That route was dropped; only alternative is forcing the DSP over I²C like the CD30MP3 does for AUX.
 - Audio quality on the Blaupunkt CDC40 is clearly better than CD70.
 
-Status: lives in the maintainer's unreleased ESP-IDF rewrite. PRs welcome.
+Status: part of the unreleased ESP-IDF version of EHU32.
 
 ---
 
 ## DVD100 Navi
 
-- Same AUX-detection problem as the CD40USB: no track info with v0.9.5. ✅ ([#26](https://github.com/PNKP237/EHU32/issues/26#issuecomment-5237600738))
-- Fixed test build: [#27](https://github.com/PNKP237/EHU32/issues/27#issuecomment-5228237332). OTA and steering-wheel buttons confirmed working. 🟡 ([#26](https://github.com/PNKP237/EHU32/issues/26))
-- Retrofitting DVD100 + GID into an Astra required Tech2 programming (as Vectra). 🟡
+- Same AUX-detection problem as the CD40USB: no track info with v0.9.5. ([#26](https://github.com/PNKP237/EHU32/issues/26#issuecomment-5237600738))
+- Fixed test build: [#27](https://github.com/PNKP237/EHU32/issues/27#issuecomment-5228237332). OTA and steering-wheel buttons confirmed working. ([#26](https://github.com/PNKP237/EHU32/issues/26))
+- Retrofitting DVD100 + GID into an Astra required Tech2 programming (as Vectra).
 
 ---
 
@@ -43,6 +41,6 @@ Status: lives in the maintainer's unreleased ESP-IDF rewrite. PRs welcome.
 
 | Unit | Why |
 |---|---|
-| Aftermarket head units | EHU32 relies on the factory radio for display on/off, anti-theft handshake and knowing the active source ✅ ([#13](https://github.com/PNKP237/EHU32/issues/13)) |
-| Astra J / Insignia (CD300/CD400) | protocol not documented, not planned ✅ ([#25](https://github.com/PNKP237/EHU32/issues/25)) |
-| Hands-free calling (HFP) | not in v0.9.5; maintainer plans it on a second ESP32 ✅ ([#17](https://github.com/PNKP237/EHU32/issues/17), [#23](https://github.com/PNKP237/EHU32/issues/23)) |
+| Aftermarket head units | EHU32 relies on the factory radio for display on/off, anti-theft handshake and knowing the active source ([#13](https://github.com/PNKP237/EHU32/issues/13)) |
+| Astra J / Insignia (CD300/CD400) | protocol not documented, not planned ([#25](https://github.com/PNKP237/EHU32/issues/25)) |
+| Hands-free calling (HFP) | not in v0.9.5; planned on a second ESP32 ([#17](https://github.com/PNKP237/EHU32/issues/17), [#23](https://github.com/PNKP237/EHU32/issues/23)) |

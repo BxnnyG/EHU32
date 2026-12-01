@@ -1,62 +1,67 @@
-# Getting started (beginner path)
+# Getting started
 
 [← Docs index](README.md)
 
-You want Bluetooth music in your Astra H / Zafira B / Corsa D / Vectra C / Signum with the track title on the original display. This page tells you **what to decide, buy and do – in order.**
+You want Bluetooth music in your Astra H / Zafira B / Corsa D / Vectra C / Signum, with the song title on the original display and the steering-wheel buttons working. Follow these steps in order.
 
 ---
 
 ## 1. Check your car (5 minutes)
 
-- [ ] Radio is one of: **CD30MP3, CD30, CD70 Navi, DVD90 Navi** (best), CD40USB/DVD100 (partially), CDC40 (not yet) → [radio overview](radios/README.md)
-- [ ] Radio has an **AUX** source (AUX button/menu entry, or AUX socket in the console). CD70: maybe not → [CD70 guide](radios/cd70-dvd90.md#step-1--aux-must-exist)
-- [ ] You have a factory display (CID / GID / BID / TID) showing the radio station.
-- [ ] Radio code available, just in case.
+- [ ] Your radio is a **CD30 MP3, CD30, CD70 Navi or DVD90 Navi**. (CD40USB / DVD100: music works, song titles need a test build. CDC40: not yet.) → [radio overview](radios/README.md)
+- [ ] The radio has an **AUX** source – an AUX entry in the source menu or an AUX socket in the console. CD70 Navi: maybe not, [check here](radios/cd70-dvd90.md#step-1--aux-must-exist).
+- [ ] The car has the factory display (CID / GID / BID / TID) that shows the radio station.
+- [ ] You have the radio code, just in case.
 
-## 2. Pick a route
+## 2. Choose how to install
 
 ### Route 1: external, no soldering in the radio
 
-- CAN: wires to **OBD pins 3 and 11** (not 6/14!)
-- Audio: 3.5 mm cable from the PCM5102 jack into the car's AUX socket (if the car has one)
-- Power: USB car charger *(test)* or buck module on a switched 12 V *(permanent)*
-- ➕ reversible, no radio disassembly · ➖ cables in the footwell, power switching must be solved, noise more likely
+![OBD-II socket](images/obd2-socket.svg)
 
-### Route 2: internal (recommended long-term)
+- **CAN:** two wires from the OBD socket under the dashboard: **pin 3 → CAN-H**, **pin 11 → CAN-L** of your CAN module.
+- **Audio:** 3.5 mm cable from the PCM5102 jack into the car's AUX socket.
+- **Power:** a 5 V USB car charger to test; for daily use a buck module on a 12 V wire that switches off with the car ([power](power-supply.md)).
 
-- Everything inside the radio: CAN on the radio's transceiver, audio on the AUX input, 7805 fed from the radio's switched rail
-- ➕ invisible, switches with the radio, cleanest audio · ➖ SMD soldering near expensive parts
-- Guides: [CD30/CD30MP3](radios/cd30-cd30mp3.md) · [CD70/DVD90](radios/cd70-dvd90.md) · [CD40USB](radios/cd40usb.md)
+Good for: trying EHU32 out, cars with an AUX socket, people who don't want to open the radio.
 
-**Tip:** build Route 1 on the desk/in the car first. When everything works, move it inside.
+### Route 2: inside the radio
 
-## 3. Shopping list
+Everything sits invisibly in the radio and switches on/off with it. Needs fine soldering.
+
+Guides: [CD30 / CD30 MP3](radios/cd30-cd30mp3.md) · [CD70 / DVD90 Navi](radios/cd70-dvd90.md) · [CD40USB](radios/cd40usb.md)
+
+**Tip:** start with Route 1. When everything works, move it into the radio.
+
+## 3. Buy the parts
 
 | Qty | Part | ≈ Price* |
 |---|---|---|
-| 1 | ESP32 DevKit with **genuine Espressif** module + IPEX connector (e.g. WeAct ESP32 D0WD v3) | 5–10 € |
-| 1 | IPEX antenna | 1–3 € |
-| 1 | PCM5102A module (purple, with H1L–H4L pads) | 2–4 € |
-| 1 | MCP2551 or TJA1050 CAN module | 1–3 € |
-| 1 | L7805CV (TO-220) + 470 µF/25 V + 1000 µF/10 V + 220 µF/10 V + 2× 100 nF – *or* a 5 V buck module | 1–3 € |
-| – | flexible thin wire, heat shrink, kapton tape | |
-| opt. | OBD-II plug (route 1), 3.5 mm cable | |
+| 1 | ESP32 dev board with a **genuine Espressif module** and antenna connector – e.g. **WeAct ESP32 D0WD v3** | 5–10 € |
+| 1 | IPEX/U.FL antenna | 1–3 € |
+| 1 | PCM5102A module (purple, with H1L–H4L pads on the back) | 2–4 € |
+| 1 | CAN module: MCP2551 or TJA1050 | 1–3 € |
+| 1 set | L7805CV (TO-220) + 470 µF/25 V + 1000 µF/10 V + 220 µF/10 V + 2× 100 nF – **or** a 5 V buck module | 1–3 € |
+| – | thin flexible wire, heat shrink, kapton tape | |
 
-*rough AliExpress-level prices, not verified.
+*rough online prices, not checked.
 
-Tools: soldering iron with fine tip, multimeter (**mandatory** – you will measure voltages and continuity), flux.
+Tools: soldering iron with fine tip, **multimeter (you'll need it)**, flux.
 
-Details & reasons: [wiring.md](wiring.md) · [power-supply.md](power-supply.md)
+Why exactly these parts: [wiring → parts list](wiring.md#parts-list).
 
 ## 4. Build & test on the desk
 
-1. Bridge/open the PCM5102 jumpers ([H3L open!](wiring.md#pcm5102a-jumpers)).
-2. Wire per [wiring overview](images/wiring-overview.svg).
-3. Flash firmware ([firmware.md](firmware.md)). Without a car, EHU32 will go to deep sleep – that's normal; it needs CAN traffic.
+1. On the PCM5102 board: **remove the solder from pad H3L**, leave the others ([how](wiring.md#step-1--set-the-pcm5102a-jumpers)).
+2. Wire the three modules as in the [wiring diagram](wiring.md).
+3. Flash the firmware ([firmware](firmware.md)).
+4. Without a car EHU32 goes to sleep right away – that's normal, it waits for the car.
 
 ## 5. In the car
 
-1. Connect CAN + audio + power, radio on, **wait 30–40 s** (first-boot learning).
-2. Pair `EHU32`, switch radio to AUX, play music.
-3. Phone volume ~50–80 %, adjust with the radio knob.
-4. Problems → [troubleshooting.md](troubleshooting.md)
+1. Connect CAN, audio and power. Switch the radio on.
+2. **Wait 30–40 seconds** on the very first start – EHU32 learns your display.
+3. Pair `EHU32` on your phone, select AUX on the radio, play music.
+4. Phone volume **50–80 %**, adjust the volume with the radio knob.
+
+Something doesn't work → [troubleshooting](troubleshooting.md).

@@ -120,6 +120,15 @@ Documentation contributions are very welcome. You can improve:
 
 **Hardware installation photos are extremely valuable.** If you have installed EHU32 inside a radio unit and have photos of the solder points (5V, CAN, AUX), please share them — either in an issue, a pull request, or the wiki.
 
+How to write the guides (getting started, wiring, power, radio guides, troubleshooting):
+
+- **Write for the person holding the soldering iron.** Tell them what to do: "Solder CANH to pin 13", not "The maintainer solders to the TJA1041".
+- **Say what's right, not what's wrong.** "OBD pin 3 → CAN-H, pin 11 → CAN-L" – don't list pins the reader must *not* use in an instruction. Wrong-pin cases belong in troubleshooting, phrased as a symptom ("CAN wires on the wrong OBD pins").
+- **Steps, then a check.** Numbered steps, followed by how to verify ("both wires show about 2.5 V").
+- **Sources go in brackets at the end of the line** – `([#3](link))` – not into the sentence ("according to …").
+- **Background goes to the end** of the page ("Background (optional reading)") or into the reference pages.
+- Unconfirmed steps get a short ⚠️ "measure first" with the measurement to do.
+
 Rules that keep the docs trustworthy:
 
 - **Every hardware claim needs a source**: a photo, a measurement, or a link to an issue comment. Mark it ✅ (maintainer-confirmed), 🟡 (community report) or ⚠️ (derived/unverified) like the existing pages.

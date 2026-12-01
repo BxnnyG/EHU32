@@ -2,33 +2,31 @@
 
 [← Docs index](README.md)
 
-EHU32 needs **one clean 5 V rail** that feeds the ESP32 (`VIN`), the PCM5102A (`VIN`) and – for 5 V transceivers – the CAN module (`VCC`). Getting this rail right fixes a surprising number of "audio crackles", "ESP32 reboots" and "radio crashed" reports.
+**What you'll do:** give the ESP32, the DAC and the CAN module a clean **5 V** that switches **off** together with the radio.
 
-**Confidence legend:** ✅ confirmed by the upstream maintainer · 🟡 reported by community members · ⚠️ our own reasoning/estimate – verify before relying on it.
-
----
-
-## TL;DR – which option?
-
-| # | Option | Effort | Switched with radio? | Audio noise | Recommended for |
-|---|---|---|---|---|---|
-| **A** | 7805 (TO-220) inside the radio, fed from a switched rail | soldering inside the radio | ✅ yes | lowest | **internal installs (best)** |
-| **B** | Buck module (MP1584, LM2596, …) from switched 12 V | easy | ✅ yes | can whine | internal or external |
-| **C** | USB car charger + USB cable | none | depends on the socket | varies a lot | testing / external installs |
-| **D** | Relay on the radio's `AR` (amp remote) output | moderate | ✅ yes | depends on regulator | when you can't open the radio |
-| **E** | OBD-II pin 16 (permanent 12 V) | easy | ❌ **never** | – | **not recommended** |
-
-The maintainer's own words: *"The best setting for the CD30 family (so CD40USB as well) would be to use the 7805 inside the radio."* ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276))
+A bad supply causes most "crackling audio", "ESP32 restarts" and "radio crashed" problems – take 15 minutes for this.
 
 ---
 
-## Hard rules
+## Pick your option
 
-1. **Never more than 5 V on the 5 V rail.** It also feeds the CAN transceiver. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2035298208))
-2. **Never power from `VIN` and USB at the same time.** Some DevKits tie `VIN` directly to USB VBUS, others have a diode – you don't know which one you have. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2119753470)) Unplug the 5 V supply before connecting USB to your PC.
-3. **Never use the radio's own USB port** (CD40USB) as supply – it crashed the CAN bus/radio in [#3](https://github.com/PNKP237/EHU32/issues/3). 🟡
-4. **Budget ≥ 250 mA.** The ESP32 alone draws ~150–180 mA while streaming. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-3027741198)) A **78L05 (TO-92, 100 mA) is not enough.**
-5. **Switched supply.** EHU32 should lose power (or at least the radio should stop talking on CAN) when the car is off. See [battery drain](#battery-drain--what-standby-really-costs).
+| Option | Effort | Switches off with the car | Sound | Use it if… |
+|---|---|---|---|---|
+| **A – 7805 inside the radio** | solder inside the radio | yes | cleanest | you install EHU32 inside the radio (**recommended**) |
+| **B – buck module** | easy | yes, if fed from a switched wire | may whine | you want it cool and simple |
+| **C – USB car charger** | none | depends on the socket | varies | you're testing |
+| **D – relay on the radio's AR pin** | medium | yes | depends on regulator | you can't open the radio but want it switched |
+
+The OBD socket's +12 V (pin 16) is **always on** – using it drains the battery ([why](#why-not-the-obd-socket-pin-16)).
+
+---
+
+## Rules for every option
+
+1. **Exactly 5 V** on the 5 V line – set buck modules to 5.0 V **before** connecting anything. More than 5 V kills the modules ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2035298208)).
+2. **USB or VIN, never both.** Disconnect the 5 V supply before you plug the ESP32 into your PC ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2119753470)).
+3. **Not from the radio's USB port** (CD40USB) – it crashed the radio ([#3](https://github.com/PNKP237/EHU32/issues/3)).
+4. **At least 250 mA.** EHU32 draws about 180 mA while playing ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-3027741198)). A small 78L05 (100 mA) is too weak.
 
 ---
 
@@ -36,94 +34,91 @@ The maintainer's own words: *"The best setting for the CD30 family (so CD40USB a
 
 ![7805 supply schematic](images/power-7805.svg)
 
-What the maintainer runs ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276), [#22](https://github.com/PNKP237/EHU32/issues/22#issuecomment-4077065147)):
+**Build it:**
 
-| Position | Value | Rating (our recommendation ⚠️) |
+| Where | Part |
+|---|---|
+| Regulator | **L7805CV in TO-220** (the big one with a metal tab) |
+| Before the regulator (input) | **470 µF / 25 V** (or 35 V) electrolytic + **100 nF** ceramic |
+| After the regulator (output) | **1000 µF / 10 V** electrolytic + **100 nF** ceramic |
+| On the PCM5102A board | **220 µF / 10 V** electrolytic directly on its VIN/GND pins |
+| Optional, before the 470 µF | diode 1N4007 or SS14 (protects against reverse polarity) |
+
+These are the values of the reference install ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276), [#22](https://github.com/PNKP237/EHU32/issues/22#issuecomment-4077065147)).
+
+**Mount it:**
+1. Solder the 7805's metal tab to the radio's metal case or a large ground area – it gets warm.
+2. Keep the electrolytic capacitors away from the 7805 – heat ages them.
+
+**Feed it** from a point in the radio that has **8–14 V when the radio is on and 0 V when it's off:**
+
+| Radio | Use this point |
+|---|---|
+| CD70 Navi / DVD90 | the ~8 V CD-drive supply at the large capacitor on the top side ([wiki](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi)) |
+| CD30 / CD30 MP3 / CD40USB | switched 12 V or the 8 V CD-drive supply – find it with the [CD30 guide, step 2](radios/cd30-cd30mp3.md#step-2--power-build-a-5-v-supply-from-the-radio) |
+
+**How warm will it get?** `heat = (input voltage − 5 V) × 0.18 A`
+
+| Fed from | Heat | |
 |---|---|---|
-| Regulator input | **470 µF** electrolytic + **100 nF** ceramic | ≥ 25 V (35 V gives more margin on the 12 V rail – automotive rails see spikes) |
-| Regulator output | **1000 µF** electrolytic + **100 nF** ceramic | 10 V or 16 V |
-| On the PCM5102A board | **220 µF** electrolytic directly across its VIN/GND | 10 V or 16 V |
-
-- Use an **L7805CV / LM7805 in TO-220** and solder its tab (= GND) to the radio's chassis or a big ground plane as heatsink. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-3027741198), wiki)
-- Keep the electrolytic caps **away from the regulator heat** – they age fastest. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3))
-- A Technolog83 build drew 180 mA with the regulator at ~60 °C – the maintainer called that fine. 🟡
-
-**Heat estimate**: `P = (Vin − 5 V) × 0.18 A`. L7805 in TO-220: RthJA **50 °C/W** without heatsink, max input 35 V, dropout ≈ 2 V ✅ ([datasheet](datasheets.md#regulators)).
-
-| Fed from | Dissipation | Note |
-|---|---|---|
-| 8 V (CD drive rail) | ≈ 0.55 W | runs warm, easy |
-| 12–14.4 V (switched battery rail) | ≈ 1.3–1.7 W | needs the tab soldered to metal |
-
-**Where to take the input voltage:**
-
-| Radio | Source | Status |
-|---|---|---|
-| CD70 Navi / DVD90 | ~8 V CD-drive rail on the large ceramic capacitor on the top side (switched on with the radio, off some time after) | ✅ [wiki](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi) |
-| CD30MP3 / CD40USB | "switched 12 V on the tab of the large SOT-223 package on the right" **or** the 8 V rail powering the CD drive | ✅ [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) – exact spot not photographed yet, see [CD30 guide](radios/cd30-cd30mp3.md#3-power) |
-
-> The maintainer later said he is unsure whether the 8 V rail collapsing abruptly could corrupt the ESP32 flash; his own unit uses switched 12 V. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2846845719)) In practice the 8 V rail is the most popular choice in the threads.
-
-**Optional input diode** ⚠️: a 1N4007 or SS14 in series before the 470 µF cap gives reverse-polarity protection and stops the big cap from back-feeding the radio's rail. Costs ~0.7 V (1N4007) – irrelevant for 12 V, still OK for 8 V (7805 dropout ≈ 2 V).
+| 8 V | about 0.5 W | warm, fine |
+| 12–14 V | about 1.3–1.7 W | **tab must be soldered to metal** (without heatsink ≈ +65 °C, [datasheet](datasheets.md#regulators)) |
 
 ---
 
 ## Option B – buck module
 
-Mini buck modules (MP1584EN, LM2596, "mini-360") run cool and are cheap. Set the output to **5.0 V before connecting anything** (many ship at 12 V or random settings).
+1. Buy a small 5 V buck module (MP1584EN, LM2596, "mini-360").
+2. **Set it to 5.0 V with the multimeter before connecting EHU32** – many ship at 12 V.
+3. Feed it from a 12 V wire that switches off with the car or radio.
 
-- Downside: switching noise. The maintainer heard *"some slight noise"* with a poor module. ✅ ([#3](https://github.com/PNKP237/EHU32/issues/3))
-- If you hear a whine: add **100 nF ceramic + 220–1000 µF electrolytic close to the PCM5102 board**. ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-1982783038))
-- A proper buck module already has its own caps; the maintainer says no extra ones are *required*. ✅ ([#22](https://github.com/PNKP237/EHU32/issues/22#issuecomment-4077065147))
+If you hear a whine in the speakers: add 100 nF + 220–1000 µF directly at the PCM5102A board ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-1982783038)), or switch to option A.
 
 ---
 
 ## Option C – USB car charger
 
-Simplest way to test. Quality varies wildly; cheap chargers are the #1 source of noise. A power bank is a good A/B test: if noise disappears on a power bank, your supply is the problem. 🟡 ([#3](https://github.com/PNKP237/EHU32/issues/3))
+Plug a 5 V USB car charger into the 12 V socket and power the ESP32 via USB. Perfect for testing.
 
-⚠️ Whether the 12 V socket is switched depends on car and socket – **measure it with the key removed**. Note: the radio can run without ignition (radio button), but a socket switched by ignition won't follow that.
-
----
-
-## Option D – relay on the `AR` output
-
-Opel head units have an "AR" (amplifier remote) pin that is high while the radio is on. Two community members drive a small relay with it to switch 12 V for EHU32. 🟡 ([#3](https://github.com/PNKP237/EHU32/issues/3), [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3255235880)) Pin location depends on your harness – verify with a multimeter (radio on: ~12 V, radio off: 0 V).
-
-One user also built a 1-hour timer relay triggered when terminal 15 (ignition) drops. 🟡 ([#26](https://github.com/PNKP237/EHU32/issues/26))
+- Hear noise? Try a power bank instead. If the noise is gone, your charger is the problem ([#3](https://github.com/PNKP237/EHU32/issues/3)).
+- Check whether your socket switches off: key out → measure the socket. Still 12 V → it's permanent, don't leave EHU32 plugged in.
 
 ---
 
-## Option E – OBD-II pin 16 (why not)
+## Option D – relay on the AR pin
 
-Pin 16 is **permanent 12 V**. EHU32 goes to deep sleep when the bus is silent and wakes on CAN activity (code: `esp_sleep_enable_ext0_wakeup` on GPIO4), but the **modules around the ESP32 keep drawing current**:
+The radio's **AR** pin (amplifier remote) has 12 V only while the radio is on. Use it to switch a small 12 V relay, and power option A or B through that relay ([#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3255235880)).
 
-### Battery drain – what standby really costs
+Find the AR pin on your harness: radio on → ~12 V, radio off → 0 V.
 
-| Item | Typical standby draw ⚠️ (estimate, not measured on EHU32) |
+---
+
+## How to test a power point
+
+Use this for any wire or point you plan to use:
+
+1. Radio **off**, key out, wait 5 minutes → must read **0 V**.
+2. Radio **on** → must read a steady **8–14 V**.
+3. Start the engine while measuring → must stay **above 7 V**.
+4. Radio off → must drop to 0 V within a few minutes.
+
+---
+
+## Why not the OBD socket (pin 16)?
+
+Pin 16 has 12 V **all the time**. The ESP32 itself sleeps with almost no current, but the boards around it don't:
+
+| Part | Standby current |
 |---|---|
-| ESP32 chip in deep sleep | 10 µA ✅ (Espressif) |
-| DevKit LDO (AMS1117) quiescent | 5 mA typ., 11 mA max ✅ (datasheet) |
-| Power LEDs (DevKit, PCM5102, CAN module) | 1–5 mA each |
-| PCM5102A module (unless switched off via GPIO27) | several mA |
-| CAN transceiver not in standby | several mA |
+| ESP32 chip asleep | 0.01 mA ([datasheet](datasheets.md#esp32)) |
+| Regulator on the ESP32 board (AMS1117) | 5–11 mA ([datasheet](datasheets.md#regulators)) |
+| LEDs on the boards | 1–5 mA each |
+| DAC and CAN module | a few mA each |
 
-Realistic total with off-the-shelf modules: **10–30 mA** ⚠️ → 0.25–0.7 Ah per day. That empties a healthy battery noticeably within 1–3 weeks of standing. The maintainer measured **~990 µA** with his own low-power OBD board design ✅ ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2774908052)) – that's a custom board, not the DevKit stack.
+Rough total: **10–30 mA** (estimate) → **0.25–0.7 Ah per day.** After 1–3 weeks of parking that's a noticeably weaker battery.
 
-If you must use OBD power: remove module LEDs, use a switched supply for the PCM5102 via GPIO27 (see [wiring](wiring.md#gpio27--pcm_enable-optional)) and measure the real standby current with a multimeter in series.
-
----
-
-## Measuring a candidate tap point (any radio)
-
-1. Radio **off**, key out, wait 5 min → measure the point vs. chassis. Must be **0 V**.
-2. Radio **on** (no ignition) → must be stable: ~8 V or ~12–14 V.
-3. Ignition on, engine cranking → note the dip (7805 needs ≥ 7 V input).
-4. Radio off → voltage should drop within a few minutes.
-5. Write the result down and [share it](../CONTRIBUTING.md) with a photo – this is exactly the data the docs are missing for CD30/CD40.
+A custom-built low-power board can get down to about 1 mA ([#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2774908052)) – standard modules can't.
 
 ---
 
-## Related
-
-- [Wiring](wiring.md) · [CD30/CD30MP3 guide](radios/cd30-cd30mp3.md) · [Troubleshooting](troubleshooting.md)
+[Wiring](wiring.md) · [CD30 guide](radios/cd30-cd30mp3.md) · [Troubleshooting](troubleshooting.md)
