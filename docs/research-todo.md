@@ -64,7 +64,7 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | # | What | How | Result | Status |
 |---|---|---|---|---|
 | M10 | AUX pins on the rear connector | position known from the radio label ([photo](images/cd30mp3/cd30mp3-label-pinout.jpg)): small lower row, right group. Still to do: confirm by continuity | | 🔄 |
-| M11 | AUX vias on the PCB | continuity from the rear-connector AUX pins into the board; mark the nearest vias/pads | | ⬜ |
+| M11 | AUX vias on the PCB | position known from the reference install ([photo](images/cd30mp3/cd30mp3-aux-vias.jpg), #11 in the [board photo](images/cd30mp3/cd30mp3-top-annotated.jpg)). Still to do: continuity to the rear-connector AUX pins | | 🔄 |
 
 ### Switched outputs & current
 
@@ -90,5 +90,6 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | Date | Change |
 |---|---|
 | 2026-11-30 | List created |
+| 2026-12-01 | Reference-install photos (PNKP237, #3) added: CAN on TJA1041 legs, AUX vias (white L / black GND / red R), 7805 on chassis. Two board generations documented (SAF7730 2008 vs. SAF7741 later). CD70 guide now shows the wiki photos per step. |
 | 2026-12-01 | 46 photos received (CD30 MP3 497 316 088 / GM 13289932, 2008). Published 5 cropped photos without metadata, serial numbers or barcodes. The label shows the rear connector pinout (AUX L/R/GND, AR, CAN, +12 V, GND); SOT-223 "DA3664" identified as power candidate. |
 | 2026-11-30 | A1–A11 datasheets received; TJA1041A/TJA1043 pinout confirmed (CANH 13, CANL 12), A5970D Vout formula added, ESP32 not 5 V tolerant confirmed, SN65HVD230 Rs logic confirmed, PCM5102A pin functions/load confirmed; corrected the wrong claim that TJA1043 has a different pinout |

@@ -6,7 +6,7 @@
 
 **Skill:** SMD soldering (0603 resistors) if your unit has no AUX yet. **You need:** multimeter, fine-tip iron, tweezers, flexible wire.
 
-📷 **The photos for every step are in the upstream wiki:** [EHU32 installation in CD70 Navi](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi). Keep it open next to this page.
+📷 Photos on this page: PNKP237 (EHU32 author), from the upstream wiki [EHU32 installation in CD70 Navi](https://github.com/PNKP237/EHU32/wiki/Hardware-modification-%E2%80%90-EHU32-installation-in-CD70-Navi).
 
 ---
 
@@ -17,26 +17,37 @@ Check the radio's source menu. **AUX listed?** → go to step 2. **No AUX?** →
 **a) Add the missing parts on the board** (wiki, section "Soldering the minimal necessary components"):
 1. Open the radio, remove the front panel and both CD drives, pull off the large shield on the main board.
 2. Top-left under the shield: solder **2× 100 kΩ + 2× 47 kΩ** (0603) – or 33 kΩ + 39 kΩ.
-3. Bottom side: solder **2× 220 nF** (or 470 nF) capacitors between the `AUX_x_CAP` and `AUX_x` pads.
+
+   <img src="https://github.com/user-attachments/assets/940e7b67-6976-429c-9733-e7bbeefcca83" width="600" alt="CD70 resistor pads under the shield">
+
+3. Put the shield back. Bottom side: solder **2× 220 nF** (or 470 nF) capacitors between the `AUX_x_CAP` and `AUX_x` pads.
+
+   <img src="https://github.com/user-attachments/assets/e122452b-d673-4c9d-9179-dbee8b017aca" width="600" alt="CD70 AUX capacitor pads on the bottom side">
 
 **b) Switch AUX on in the software:** update the radio with the 2007/2008 Navi CD, then change the code index with OP-COM/Tech2.
 > ⚠️ Burn the update CD at the **slowest speed** your burner offers – a CD burned faster than 10× can **brick the radio**. During the 10+ minute update don't start or stop the engine.
 
-**Optional, better sound:** bypass the TDA8579 input amplifier by moving two capacitors (wiki, "Bypassing TDA8579"). Fully reversible. Recommended.
+**Optional, better sound:** bypass the TDA8579 input amplifier. Heat the two marked capacitors with plenty of solder, slide them off with tweezers and park one side on a ground point. Fully reversible. Recommended.
+
+<img src="https://github.com/user-attachments/assets/74aaab14-cbec-41c7-b5ec-a16601e91370" width="600" alt="TDA8579 bypass – capacitors to move">
 
 ---
 
 ## Step 2 – Power
 
 1. Build the [7805 supply](../power-supply.md#option-a--7805-inside-the-radio-recommended).
-2. Feed it from the **~8 V CD-drive supply at the large ceramic capacitor on the top side** (wiki photo). It switches on with the radio.
+2. Feed it from the **~8 V CD-drive supply at the large ceramic capacitor on the top side**. It switches on with the radio and off a while after.
+
+   <img src="https://github.com/user-attachments/assets/fc363e09-9d12-46a6-a43d-c62a5db395d9" width="420" alt="CD70 8 V tap point">
 3. Solder the 7805's metal tab to a mounting point of the radio's metal case – that's the heatsink.
 
 ## Step 3 – CAN
 
-Next to the **TDA1040** chip are two test points (wiki photo):
+Next to the **TDA1040** chip are two test points:
 - **longer track → CANH** of your CAN module
 - **shorter track → CANL**
+
+<img src="https://github.com/user-attachments/assets/ee2cff82-e799-4dcd-bb65-3904cc38919e" width="600" alt="CD70 CAN test points next to the TDA1040">
 
 DVD90 alternative: CAN is also reachable on the underside of the harness connector ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3319428640)).
 
@@ -49,7 +60,11 @@ DVD90 alternative: CAN is also reachable on the underside of the harness connect
 ## Step 5 – Mount and close
 
 1. Remove the pin headers from the modules, glue them flat on cardboard and place them between board and case – or next to the Navi drive.
+
+   <img src="https://github.com/user-attachments/assets/37ccb7d8-5ab1-4061-a2cf-0cbb79a2e941" width="420" alt="EHU32 modules flat on cardboard inside the CD70">
 2. Route the antenna out through the Navi CD slot / slit in the front panel – it must be **outside the metal case** ([#8](https://github.com/PNKP237/EHU32/issues/8)).
+
+   <img src="https://github.com/user-attachments/assets/3401baf1-f722-4b8d-9d07-be2c5e75b136" width="420" alt="Antenna routed through the CD70 front panel">
 3. Check for shorts with the multimeter, close the radio.
 4. First start: radio on, **wait 30–40 s**, pair `EHU32`, select AUX.
 

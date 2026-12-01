@@ -27,6 +27,7 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Stutter, mostly iPhone | **clone ESP32-WROOM-32E with BoyaMicro flash** → use genuine module (WeAct D0WD v3 recommended) | [#6](https://github.com/PNKP237/EHU32/issues/6#issuecomment-2832689709) |
 | Distortion/clipping at high phone volume | phone applies "absolute volume". Android: Developer options → **Disable absolute volume**; keep phone at ~50–80 %; lower radio **Aux in volume** | [#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4033945937), [#1](https://github.com/PNKP237/EHU32/issues/1) |
 | Android stutter | Bluetooth settings → EHU32 → disable "Keep volume consistent" (where offered) | upstream README |
+| Audio "slips" or sounds slowed down | 1. weak Bluetooth signal – antenna outside the metal case, phone closer; 2. weak 5 V – solder 470–1000 µF between 5 V and GND directly on **both** the ESP32 and the PCM5102 board; 3. test with a power bank | [#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2041576527) |
 | Whine/hiss changing with engine | supply noise → 7805 instead of cheap buck/charger, 100 nF + 220–1000 µF at PCM5102 | [#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-1982783038) · [power](power-supply.md) |
 | Hum | ground loop → isolator (suspected on CD40, unverified) | [#3](https://github.com/PNKP237/EHU32/issues/3) |
 | Silence, display shows titles | wiring ESP32↔PCM5102; **H3L must be open**; SCK pad | [#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3395278375) |
@@ -56,6 +57,13 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Radio ◀ ▶ reversed (some CD30MP3) | beta "reverse" build | [#21](https://github.com/PNKP237/EHU32/issues/21) |
 | Climate menu "moves by itself" (Vectra C) | fixed in 0.9.5 (AC macro only after ≥ 0.4 s hold) | [#7](https://github.com/PNKP237/EHU32/issues/7) |
 | Play/pause on wheel does nothing with factory UHP | intentional – UHP uses that button | [#23](https://github.com/PNKP237/EHU32/issues/23) |
+| The 4-way button on CD30 MP3 / CD70 does nothing for EHU32 | it sends no CAN messages – EHU32 can't see it. Use the steering wheel or the ◀ ▶ buttons (hold ≥ 0.4 s, test build) | [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3289876405) |
+
+## OTA update
+
+| Symptom | Fix | Source |
+|---|---|---|
+| OTA upload stops at ~70 % ("error receiving"), EHU32 restarts | retry; factory-reset (hold 9 for 5 s) and flash again; as last resort flash by USB. An upload normally takes 90–120 s | [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3324805564) |
 
 ## Power / stability
 

@@ -5,7 +5,7 @@
 Condensed from the upstream issue tracker [PNKP237/EHU32](https://github.com/PNKP237/EHU32/issues) and wiki, **state: end of November 2026**. Topic pages ([wiring](wiring.md), [power](power-supply.md), [radios](radios/README.md), [troubleshooting](troubleshooting.md)) already contain the actionable parts – this page is the index back to the sources.
 
 **Coverage, honestly:** long threads are paginated on GitHub. Not every comment could be read:
-#1 (~270 comments): ~180 read, gap Apr 2024 – Mar 2025 · #3 (~122): ~90 read · #15: 23 hidden comments unread · #16: 5 unread. All other issues read completely.
+#1 (~270 comments): ~180 read, gap 8 Apr 2024 – 24 Mar 2025 not reachable (also on a second pass) · #3 (~122): ~90 read, gap Feb 2025 – Jan 2026 not reachable · #15 and #16: read completely (second pass, Dec 2026). All other issues read completely.
 
 ---
 
@@ -22,8 +22,8 @@ Condensed from the upstream issue tracker [PNKP237/EHU32](https://github.com/PNK
 | [8](https://github.com/PNKP237/EHU32/issues/8) | BT range | module quality + antenna outside the cage |
 | [12](https://github.com/PNKP237/EHU32/issues/12) | Long titles | no scrolling planned |
 | [13](https://github.com/PNKP237/EHU32/issues/13) | Aftermarket radio | not possible |
-| [15](https://github.com/PNKP237/EHU32/issues/15) | BID (CD30MP3) | BID builds, audio-menu workaround (hold 9), speed-mode restarts |
-| [16](https://github.com/PNKP237/EHU32/issues/16) | DVD90 Navi | = CD70; H3L open; SCK pad; headphones can damage DAC |
+| [15](https://github.com/PNKP237/EHU32/issues/15) | BID (CD30MP3) | BID builds, audio-menu workaround (hold 9), speed-mode restarts, ◀ ▶ track control (hold ≥ 0.4 s), 4-way button invisible on CAN, one OTA failure at ~70 % |
+| [16](https://github.com/PNKP237/EHU32/issues/16) | DVD90 Navi | = CD70 (users installed it the same way); H3L open; SCK pad; headphones can damage DAC; 3D-printed enclosure |
 | [17](https://github.com/PNKP237/EHU32/issues/17) | Microphone | no HFP in this firmware |
 | [18](https://github.com/PNKP237/EHU32/issues/18) | Auto-reconnect | forget device, hold 9, re-pair; else erase flash |
 | [19](https://github.com/PNKP237/EHU32/issues/19) | CDC40 Opera | DAB emulation frames; works on Blaupunkt in unreleased code; Delphi too quiet |

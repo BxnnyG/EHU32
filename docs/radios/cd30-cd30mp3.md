@@ -22,6 +22,12 @@ Sources for everything on this page: upstream issues [#3](https://github.com/PNK
 
 This guide was made with a **Delphi-Grundig CD30 MP3, 497 316 088 / GM 13289932, built 2008** – the same model EHU32 was developed on ([#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3711117011)).
 
+> **Two board generations exist.** Later units say only "DELPHI" on the label and carry a different GM number (e.g. 13466749, built 2012) and a **SAF7741** DSP instead of the **SAF7730**. Part positions on those boards can differ, and one user reported problems with SAF7741 units ([#3](https://github.com/PNKP237/EHU32/issues/3)). Have a later unit? Compare carefully and please share photos.
+>
+> | Later label (serials blurred) | DSP chip: 2008 vs. later board |
+> |---|---|
+> | ![CD30 MP3 2012 label](../images/cd30mp3/cd30mp3-label-2012-variant.jpg) | ![SAF7730 vs SAF7741](../images/cd30mp3/cd30mp3-dsp-variants.jpg) |
+
 1. Have your **radio code** ready – some cars ask for it after the radio was unplugged.
 2. Build and test EHU32 on the desk first ([getting started](../getting-started.md#4-build--test-on-the-desk)). Only move it into the radio once it works.
 3. Pull the radio with the DIN release keys and unplug it. The empty bay:
@@ -43,6 +49,7 @@ This guide was made with a **Delphi-Grundig CD30 MP3, 497 316 088 / GM 13289932,
 | **8** | orange ring coil + big capacitor | Step 2 – power (candidate) |
 | 9 | CD drive connector | Step 2 – power (candidate) |
 | 10 | front panel ribbon cable | – |
+| **11** | **AUX vias** (position transferred from the reference install, approx.) | **Step 3 – audio** |
 
 Close-ups: [overview without labels](../images/cd30mp3/cd30mp3-top-overview.jpg) · [A5970D area](../images/cd30mp3/cd30mp3-a5970d-detail.jpg)
 
@@ -107,15 +114,28 @@ Wire colours as in the reference install: **white = left, red = right, black = a
 
 **Option A – your car has an AUX socket in the console (easiest):** plug a 3.5 mm cable from the PCM5102 jack into it. Done, no soldering.
 
-**Option B – inside the radio:** the AUX input is on the radio's rear connector. The label on the radio's case shows where:
+**Option B – inside the radio (as in the reference install):** solder to the three **AUX vias** right of the DSP chip (#11 in the board photo):
+
+![AUX vias on the CD30 MP3](../images/cd30mp3/cd30mp3-aux-vias.jpg)
+
+| Via | Wire | from the PCM5102A |
+|---|---|---|
+| white marker | **AUX L** | L out |
+| black marker | **audio GND** | GND |
+| red marker | **AUX R** | R out |
+
+1. Find the spot: right of the large DSP chip, between rows of small resistors labelled `221` and `332` (compare the close-up).
+2. ⚠️ **Measure first:** the two signal vias must beep (continuity) to AUX L / AUX R on the rear connector (see below), the ground via to the radio's case.
+3. Solder thin flexible wires, fix them with a dot of hot glue.
+
+**Where AUX sits on the rear connector** – handy for the continuity check, or to connect without opening the radio. The label on the radio's case shows the layout:
 
 | Label on the case | Rear connector (same orientation – fuse on the right) |
 |---|---|
 | ![Connector pinout on the label](../images/cd30mp3/cd30mp3-label-pinout.jpg) | ![CD30 MP3 rear connector](../images/cd30mp3/cd30mp3-rear-connector.jpg) |
 
 - **AUX L, AUX R, AUX GND** are in the **small lower connector row**, right group.
-- The pins of that row go straight through to the board – solder your wires to the matching pins on the board, or to the AUX vias next to them (the reference install uses the vias, [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)).
-- ⚠️ **Measure first:** with the multimeter on continuity, confirm that the pin you picked really is AUX (e.g. beep to the car's AUX socket, or follow the trace into the board's audio section).
+- Those pins are also reachable from the car side: an AUX cable can be connected into the harness there.
 
 Same label, also useful: **AR** (amplifier remote – 12 V only while the radio is on → [power option D](../power-supply.md#option-d--relay-on-the-ar-pin)), **CAN H / CAN L**, **+12V**, **GND** – all in the big upper block.
 
@@ -143,15 +163,23 @@ Same label, also useful: **AR** (amplifier remote – 12 V only while the radio 
 
 ---
 
-## Photos of the reference install
+## The reference install
 
-The EHU32 author's own CD30 MP3 install (7805, wires on the TJA1041 legs, AUX vias with white/black/red wires) is shown in [upstream issue #3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) – images "IMG_20240105_220551" and "cdaux". They can't be embedded here (GitHub-protected image links); open the comment to see them.
+This is how the EHU32 author built it into his CD30 MP3 ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)):
+
+![Reference install in a CD30 MP3](../images/cd30mp3/cd30mp3-reference-install.jpg)
+
+- CAN: two wires on the **TJA1041AT** legs (step 1)
+- AUX: three wires on the **AUX vias** (step 3)
+- Modules flat on an insulating board in the middle of the radio
+- 7805 with capacitors screwed to the chassis at the bottom right (step 2)
+- The thin black cable is the **antenna**, led out of the case at the top
 
 ## Help wanted
 
 Missing to make this guide complete – see the [research to-do](../research-todo.md):
 
 - [ ] Voltages at the power candidates, especially the DA3664 tab (radio on/off)
-- [ ] Which board pins/vias belong to AUX L/R/GND (continuity check)
+- [ ] Confirm the AUX via positions on a second board (continuity check)
 - [ ] Photo of the board's bottom side (needs the metal bottom plate removed)
 - [ ] Orientation check of the TJA1041AT (pin 3 / pin 10)
