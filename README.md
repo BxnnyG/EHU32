@@ -32,7 +32,7 @@ Details: [docs/radios](docs/radios/README.md). Requirement: factory radio with A
 
 1. **Read [Getting started](docs/getting-started.md)** – decide external (OBD + AUX socket) vs. internal (inside the radio) install.
 2. **Buy**: classic ESP32 with genuine Espressif module + IPEX antenna, PCM5102A module, MCP2551/TJA1050 CAN module, 7805 or buck module → [wiring](docs/wiring.md)
-3. **Wire** per [wiring overview](docs/images/wiring-overview.svg) / [EHU32_wiring.pdf](EHU32_wiring.pdf). PCM5102 jumper **H3L must be open**.
+3. **Wire** per [wiring overview](docs/images/wiring-overview.svg) / [EHU32_wiring.pdf](EHU32_wiring.pdf). PCM5102 jumper **H3L must be open**. Installing inside a CD30 MP3? → [EHU32_wiring_CD30MP3.pdf](EHU32_wiring_CD30MP3.pdf) (all solder points incl. power).
 4. **Power** from a *switched* 5 V source → [power supply](docs/power-supply.md)
 5. **CAN**: OBD socket **pin 3 → CAN-H, pin 11 → CAN-L** ([picture](docs/images/obd2-socket.svg)), or inside the radio ([radio guides](docs/radios/README.md)).
 6. **Flash** → [firmware](docs/firmware.md)

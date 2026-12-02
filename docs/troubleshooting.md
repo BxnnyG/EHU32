@@ -19,6 +19,7 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Fake SN65HVD230 module (ESP32 keeps restarting) | replace it with an MCP2551 or TJA1050 module | [#20](https://github.com/PNKP237/EHU32/issues/20#issuecomment-3760832774) |
 | Wrong board (ESP32-S3/C3/C6) | use a classic ESP32 | [#22](https://github.com/PNKP237/EHU32/issues/22) |
 | Antenna inside steel cage | route it out | [#8](https://github.com/PNKP237/EHU32/issues/8) |
+| Phone sees EHU32 but pairing asks for a PIN, fails or keeps dropping | EHU32 uses no PIN. Check the antenna (connected, cable not frayed, outside the case), full flash erase + reflash, try another ESP32 board (one failing board had a 41 MHz crystal instead of 40 MHz) | [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-3032127665) |
 
 ## Audio
 
@@ -27,6 +28,7 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Stutter, mostly iPhone | **clone ESP32-WROOM-32E with BoyaMicro flash** → use genuine module (WeAct D0WD v3 recommended) | [#6](https://github.com/PNKP237/EHU32/issues/6#issuecomment-2832689709) |
 | Distortion/clipping at high phone volume | phone applies "absolute volume". Android: Developer options → **Disable absolute volume**; keep phone at ~50–80 %; lower radio **Aux in volume** | [#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4033945937), [#1](https://github.com/PNKP237/EHU32/issues/1) |
 | Android stutter | Bluetooth settings → EHU32 → disable "Keep volume consistent" (where offered) | upstream README |
+| Xiaomi/Poco: one player (e.g. Deezer) clips, others don't | Bluetooth settings → arrow next to EHU32 → disable "Keep volume consistent"; if needed toggle Bluetooth and reconnect | [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2661007381) |
 | Audio "slips" or sounds slowed down | 1. weak Bluetooth signal – antenna outside the metal case, phone closer; 2. weak 5 V – solder 470–1000 µF between 5 V and GND directly on **both** the ESP32 and the PCM5102 board; 3. test with a power bank | [#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-2041576527) |
 | Whine/hiss changing with engine | supply noise → 7805 instead of cheap buck/charger, 100 nF + 220–1000 µF at PCM5102 | [#1](https://github.com/PNKP237/EHU32/issues/1#issuecomment-1982783038) · [power](power-supply.md) |
 | Hum | ground loop → isolator (suspected on CD40, unverified) | [#3](https://github.com/PNKP237/EHU32/issues/3) |
