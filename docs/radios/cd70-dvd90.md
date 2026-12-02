@@ -49,7 +49,15 @@ Next to the **TDA1040** chip are two test points:
 
 <img src="https://github.com/user-attachments/assets/ee2cff82-e799-4dcd-bb65-3904cc38919e" width="600" alt="CD70 CAN test points next to the TDA1040">
 
+**Alternative – the CAN chip on the underside:** the **TJA1040T** (SO-8): **pin 7 = CANH, pin 6 = CANL** ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-3008145514)).
+
+<img src="../images/cd70/cd70-can-tja1040t-underside.jpg" width="600" alt="CD70 TJA1040T on the underside with CANH/CANL marked">
+
 DVD90 alternative: CAN is also reachable on the underside of the harness connector ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3319428640)).
+
+> ⚠️ **Use thin flexible wire and fix it with glue.** Pulling on a stiff wire rips the vias out of the board – one user lost the CAN connection this way and later shorted CANH to CANL, after which the radio's media functions stopped working ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-3032972484)).
+>
+> <img src="../images/community/warning-ripped-vias.jpg" width="260" alt="Ripped-off vias next to the CAN chip">
 
 ## Step 4 – Audio
 

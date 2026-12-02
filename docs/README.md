@@ -33,5 +33,7 @@ Found something wrong? Send a pull request with a photo or measurement (issues a
 | [power-7805.svg](images/power-7805.svg) | recommended 7805 supply with capacitor values |
 | [pcm5102-jumpers.svg](images/pcm5102-jumpers.svg) | H1L–H4L jumper settings |
 | [obd2-socket.svg](images/obd2-socket.svg) | OBD socket – which two pins to use |
-| [cd30mp3/](images/cd30mp3/) | annotated CD30 MP3 board photos |
+| [cd30mp3/](images/cd30mp3/) | annotated CD30 MP3 board photos, [solder map](images/cd30mp3/cd30mp3-solder-map.jpg) |
+| [../EHU32_wiring_CD30MP3.pdf](../EHU32_wiring_CD30MP3.pdf) | printable CD30 MP3 install plan incl. power |
+| [community/](images/community/) | photos from the upstream issues (with credits) |
 | [../EHU32_wiring.pdf](../EHU32_wiring.pdf) | original upstream wiring drawing |

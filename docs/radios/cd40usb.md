@@ -8,7 +8,11 @@
 
 ## Install
 
-The CD40USB board is almost identical to the CD30 MP3 ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-5406214570)). Follow the [CD30 guide](cd30-cd30mp3.md) with these differences:
+The CD40USB board is almost identical to the CD30 MP3 ([#19](https://github.com/PNKP237/EHU32/issues/19#issuecomment-5406214570)) – it even carries the same Delphi number **497 316 088**, and the label shows the same connector layout (AUX L/R/GND, AR, CAN H/L):
+
+<img src="../images/community/cd40usb-label.jpg" width="600" alt="CD40USB label">
+
+ Follow the [CD30 guide](cd30-cd30mp3.md) with these differences:
 
 | Step | On the CD40USB |
 |---|---|

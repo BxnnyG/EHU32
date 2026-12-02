@@ -8,6 +8,10 @@
 
 > **Not comfortable soldering on chip legs?** Use the [external install](../getting-started.md#route-1-external-no-soldering-in-the-radio) instead – OBD socket + AUX socket, no radio disassembly. It works with the CD30 MP3 just as well.
 
+**The whole install on one page:** [solder map (image)](../images/cd30mp3/cd30mp3-solder-map.jpg) · [printable PDF](../../EHU32_wiring_CD30MP3.pdf)
+
+![Where to solder on the CD30 MP3](../images/cd30mp3/cd30mp3-solder-map.jpg)
+
 Sources for everything on this page: upstream issues [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) (reference install by the EHU32 author), [#15](https://github.com/PNKP237/EHU32/issues/15), [#21](https://github.com/PNKP237/EHU32/issues/21), [#23](https://github.com/PNKP237/EHU32/issues/23), the [datasheets](../datasheets.md) and photos of a CD30 MP3 board (marking `28133812 B`).
 
 ---
@@ -45,11 +49,12 @@ This guide was made with a **Delphi-Grundig CD30 MP3, 497 316 088 / GM 13289932,
 | 3 | NXP DSP chip | – |
 | 4 | NEC microcontroller | – |
 | 5, 6 | tuner, antenna sockets | – |
-| 7 | rear connectors (harness) | Step 3 – audio |
+| 7 | power amplifier ICs on the heatsink | – |
 | **8** | orange ring coil + big capacitor | Step 2 – power (candidate) |
 | 9 | CD drive connector | Step 2 – power (candidate) |
 | 10 | front panel ribbon cable | – |
 | **11** | **AUX vias** (position transferred from the reference install, approx.) | **Step 3 – audio** |
+| 12 | rear connector (car harness plug) | Step 3 – AUX pin check |
 
 Close-ups: [overview without labels](../images/cd30mp3/cd30mp3-top-overview.jpg) · [A5970D area](../images/cd30mp3/cd30mp3-a5970d-detail.jpg)
 
@@ -67,8 +72,8 @@ Find the chip: left of the blue "470" coil.
 
 | Wire from your CAN module | to TJA1041AT leg |
 |---|---|
-| **CANH** | **pin 13** (2nd leg from the top on the right side in the photo) |
-| **CANL** | **pin 12** (3rd leg from the top on the right side) |
+| **CANH** | **pin 13** (in the photo: lower row, 2nd leg from the right) |
+| **CANL** | **pin 12** (in the photo: lower row, 3rd leg from the right) |
 
 **Before you solder – check the chip orientation (2 minutes):**
 
@@ -146,7 +151,9 @@ Same label, also useful: **AR** (amplifier remote – 12 V only while the radio 
 ## Step 4 – Mount and close
 
 1. Remove the pin headers from the modules and glue them flat on cardboard or perfboard – or use a 3D-printed case. **Nothing may touch the radio board.**
-2. Route the antenna **out of the metal case** (e.g. through a slot in the front panel) – inside the case Bluetooth range collapses.
+2. Route the antenna **out of the metal case** – inside the case Bluetooth range collapses (a board without antenna connector reached only ~30 cm, [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2660984560)). The reference install puts it between the front-panel board and the front panel:
+
+   <img src="../images/community/antenna-front-panel.jpg" width="420" alt="Antenna between front-panel board and front panel">
 3. Check with the multimeter that nothing is shorted, then close the radio.
 4. First start: radio on, **wait 30–40 s**, then pair `EHU32` and select AUX.
 

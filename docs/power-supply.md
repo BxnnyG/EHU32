@@ -64,6 +64,10 @@ These are the values of the reference install ([#3](https://github.com/PNKP237/E
 | 8 V | about 0.5 W | warm, fine |
 | 12–14 V | about 1.3–1.7 W | **tab must be soldered to metal** (without heatsink ≈ +65 °C, [datasheet](datasheets.md#regulators)) |
 
+Measured by a user: 7805 with a small heatsink, fed from 12 V → **~60–63 °C**; fed from the 8 V CD-changer supply and screwed to the radio case → **~40 °C** ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2660984560)).
+
+<img src="images/community/7805-thermal-12v.jpg" width="260" alt="Thermal image of a 7805 at 63 °C fed from 12 V">
+
 ---
 
 ## Option B – buck module

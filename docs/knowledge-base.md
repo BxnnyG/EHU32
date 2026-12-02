@@ -5,7 +5,7 @@
 Condensed from the upstream issue tracker [PNKP237/EHU32](https://github.com/PNKP237/EHU32/issues) and wiki, **state: end of November 2026**. Topic pages ([wiring](wiring.md), [power](power-supply.md), [radios](radios/README.md), [troubleshooting](troubleshooting.md)) already contain the actionable parts – this page is the index back to the sources.
 
 **Coverage, honestly:** long threads are paginated on GitHub. Not every comment could be read:
-#1 (~270 comments): ~180 read, gap 8 Apr 2024 – 24 Mar 2025 not reachable (also on a second pass) · #3 (~122): ~90 read, gap Feb 2025 – Jan 2026 not reachable · #15 and #16: read completely (second pass, Dec 2026). All other issues read completely.
+#1 (~270 comments): ~180 read, gap 8 Apr 2024 – 24 Mar 2025 not reachable (also on a second pass) · #3: read completely from a saved copy of the page (107 comments incl. Feb–Oct 2025) · #15 and #16: read completely (second pass, Dec 2026). All other issues read completely.
 
 ---
 

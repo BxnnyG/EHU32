@@ -76,7 +76,7 @@ Connect **CANH** and **CANL** of the CAN module to **one** of these places:
 | **OBD socket** under the dashboard | **pin 3** | **pin 11** | picture below |
 | CD30 / CD30 MP3 board | TJA1041AT pin 13 | TJA1041AT pin 12 | [CD30 guide](radios/cd30-cd30mp3.md#step-1--can-two-wires-to-the-tja1041at) |
 | CD40USB board | TJA1043 pin 13 | TJA1043 pin 12 | [CD40USB](radios/cd40usb.md) |
-| CD70 / DVD90 Navi board | test point on the longer track next to the TDA1040 | shorter track | [CD70 guide](radios/cd70-dvd90.md#step-3--can) |
+| CD70 / DVD90 Navi board | test point on the longer track next to the TDA1040 – or TJA1040T pin 7 (underside) | shorter track – or TJA1040T pin 6 | [CD70 guide](radios/cd70-dvd90.md#step-3--can) |
 
 ![OBD-II socket](images/obd2-socket.svg)
 
