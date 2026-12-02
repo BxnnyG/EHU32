@@ -90,6 +90,7 @@ How to send them: drop the PDF (or the vendor URL) into the chat with the item n
 | Date | Change |
 |---|---|
 | 2026-11-30 | List created |
+| 2026-12-02 | Solder plan split into overview (boxes A–D) + close-up page; PCM5102 jumper image now from real module photos; DVD90 harness CAN photo and 3D enclosure added. All 26 issues received as saved pages – #1 still only partly (GitHub collapses ~240 comments). |
 | 2026-12-02 | Issue #3 read completely (saved page, 107 comments, 64 images). Added: sharper TJA1041AT pinout, CD30 solder map + EHU32_wiring_CD30MP3.pdf, CD70 TJA1040T underside pinout, CD40USB label (same Delphi no. as CD30 MP3), 7805 temperatures, ripped-vias warning. Fixed board-photo label #7 (power amp ICs) and marked the rear connector (#12). |
 | 2026-12-01 | Reference-install photos (PNKP237, #3) added: CAN on TJA1041 legs, AUX vias (white L / black GND / red R), 7805 on chassis. Two board generations documented (SAF7730 2008 vs. SAF7741 later). CD70 guide now shows the wiki photos per step. |
 | 2026-12-01 | 46 photos received (CD30 MP3 497 316 088 / GM 13289932, 2008). Published 5 cropped photos without metadata, serial numbers or barcodes. The label shows the rear connector pinout (AUX L/R/GND, AR, CAN, +12 V, GND); SOT-223 "DA3664" identified as power candidate. |
