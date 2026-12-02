@@ -53,7 +53,9 @@ Next to the **TDA1040** chip are two test points:
 
 <img src="../images/cd70/cd70-can-tja1040t-underside.jpg" width="600" alt="CD70 TJA1040T on the underside with CANH/CANL marked">
 
-DVD90 alternative: CAN is also reachable on the underside of the harness connector ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3319428640)).
+DVD90 alternative: CAN is also reachable on the pins of the harness connector, seen from the underside of the board ([#16](https://github.com/PNKP237/EHU32/issues/16#issuecomment-3319428640)):
+
+<img src="../images/cd70/dvd90-harness-can-underside.jpg" width="480" alt="DVD90 harness connector underside with CANH and CANL marked">
 
 > ⚠️ **Use thin flexible wire and fix it with glue.** Pulling on a stiff wire rips the vias out of the board – one user lost the CAN connection this way and later shorted CANH to CANL, after which the radio's media functions stopped working ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-3032972484)).
 >
@@ -71,6 +73,10 @@ DVD90 alternative: CAN is also reachable on the underside of the harness connect
 
    <img src="https://github.com/user-attachments/assets/37ccb7d8-5ab1-4061-a2cf-0cbb79a2e941" width="420" alt="EHU32 modules flat on cardboard inside the CD70">
 2. Route the antenna out through the Navi CD slot / slit in the front panel – it must be **outside the metal case** ([#8](https://github.com/PNKP237/EHU32/issues/8)).
+
+   Tip: a community member designed a 3D-printed case that fits CD70 and DVD90 and keeps the modules off the board ([#16](https://github.com/PNKP237/EHU32/issues/16)):
+
+   <img src="../images/community/cd70-dvd90-3d-enclosure.jpg" width="420" alt="3D-printed EHU32 enclosure in a CD70/DVD90">
 
    <img src="https://github.com/user-attachments/assets/3401baf1-f722-4b8d-9d07-be2c5e75b136" width="420" alt="Antenna routed through the CD70 front panel">
 3. Check for shorts with the multimeter, close the radio.

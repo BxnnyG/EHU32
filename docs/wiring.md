@@ -28,7 +28,7 @@
 
 ## Step 1 – Set the PCM5102A jumpers
 
-![PCM5102A jumpers](images/pcm5102-jumpers.svg)
+![PCM5102A jumpers](images/pcm5102-jumpers.jpg)
 
 Turn the DAC board over:
 

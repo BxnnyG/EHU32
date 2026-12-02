@@ -8,9 +8,15 @@
 
 > **Not comfortable soldering on chip legs?** Use the [external install](../getting-started.md#route-1-external-no-soldering-in-the-radio) instead – OBD socket + AUX socket, no radio disassembly. It works with the CD30 MP3 just as well.
 
-**The whole install on one page:** [solder map (image)](../images/cd30mp3/cd30mp3-solder-map.jpg) · [printable PDF](../../EHU32_wiring_CD30MP3.pdf)
+**The whole install on two pages** – [printable PDF](../../EHU32_wiring_CD30MP3.pdf):
 
-![Where to solder on the CD30 MP3](../images/cd30mp3/cd30mp3-solder-map.jpg)
+1. **Overview** – boxes A–D show *where* on the board, wires show what goes to which module:
+
+   ![Where to solder on the CD30 MP3 – overview](../images/cd30mp3/cd30mp3-solder-map.jpg)
+
+2. **Close-ups** – the exact leg / via / tab for A–D:
+
+   ![Exact solder points on the CD30 MP3](../images/cd30mp3/cd30mp3-solder-closeups.jpg)
 
 Sources for everything on this page: upstream issues [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276) (reference install by the EHU32 author), [#15](https://github.com/PNKP237/EHU32/issues/15), [#21](https://github.com/PNKP237/EHU32/issues/21), [#23](https://github.com/PNKP237/EHU32/issues/23), the [datasheets](../datasheets.md) and photos of a CD30 MP3 board (marking `28133812 B`).
 
