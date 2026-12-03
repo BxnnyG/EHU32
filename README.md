@@ -38,7 +38,7 @@ Details: [docs/radios](docs/radios/README.md). Requirement: factory radio with A
 6. **Flash** → [firmware](docs/firmware.md)
 7. Radio on, **wait 30–40 s** on first boot, pair `EHU32`, select AUX.
 
-![Wiring overview](docs/images/wiring-overview.svg)
+![Wiring with real modules](docs/images/wiring-modules-photo.jpg)
 
 ## Build in short
 

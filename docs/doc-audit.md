@@ -40,3 +40,22 @@ The previous `docs/` (15 files, mostly AI-generated) looked complete but contain
 - ⚠️ Standby current figures are estimates, not measurements.
 - Partial reading of the longest issue threads (see [knowledge base](knowledge-base.md)).
 - `EHU32_wiring.pdf` itself is unchanged (no GPIO27, no power). The new SVG complements it.
+
+## Self-review (December 2026)
+
+What is still weak in these docs, honestly – and what was fixed in this round:
+
+| Weakness | Status |
+|---|---|
+| **The most important step is unconfirmed:** where to take power on the CD30 MP3 (DA3664 tab) is a candidate, not a measurement | ⚠️ open – needs measurement M6 |
+| AUX via position on the BxnnyG board is transferred from the reference photo, not checked by continuity | ⚠️ open – M10/M11 |
+| Nothing in these docs has been built and tested by us in a car yet | ⚠️ open |
+| 7805 was only a schematic symbol drawing – a beginner couldn't build it from that | ✅ fixed: perfboard build picture with real-looking parts, leg/polarity explanation, test step |
+| Diode tip (1N4007) was wrong for the 8 V rail – too much voltage drop for the 7805 | ✅ fixed: Schottky SS14/1N5819 or no diode |
+| Main wiring picture was a technical drawing | ✅ fixed: module wiring with real module photos as the main picture |
+| Solder map markers covered the spots they pointed at | ✅ fixed: overview boxes + close-up page |
+| Pages are long; the same power facts appear in power-supply, CD30 guide and the solder plan | partly – single source is power-supply.md, others link to it |
+| Shopping list has no tested part links and only rough prices | open |
+| Firmware pages describe v0.9.5 (Arduino); the ESP-IDF version announced upstream will make parts of firmware.md obsolete | open – update when released |
+| Issue #1 still only partly read (GitHub collapses ~240 comments even in saved pages) | open |
+

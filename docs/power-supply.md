@@ -32,23 +32,36 @@ The OBD socket's +12 V (pin 16) is **always on** – using it drains the battery
 
 ## Option A – 7805 inside the radio (recommended)
 
-![7805 supply schematic](images/power-7805.svg)
+**What you build:** a small piece of perfboard with the 7805 and four capacitors. In: 8–14 V from the radio. Out: 5 V for the three modules.
 
-**Build it:**
+![Building the 7805 supply on perfboard](images/power-7805-build.jpg)
 
-| Where | Part |
-|---|---|
-| Regulator | **L7805CV in TO-220** (the big one with a metal tab) |
-| Before the regulator (input) | **470 µF / 25 V** (or 35 V) electrolytic + **100 nF** ceramic |
-| After the regulator (output) | **1000 µF / 10 V** electrolytic + **100 nF** ceramic |
-| On the PCM5102A board | **220 µF / 10 V** electrolytic directly on its VIN/GND pins |
-| Optional, before the 470 µF | diode 1N4007 or SS14 (protects against reverse polarity) |
+**Parts** (values of the reference install, [#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276), [#22](https://github.com/PNKP237/EHU32/issues/22#issuecomment-4077065147)):
 
-These are the values of the reference install ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276), [#22](https://github.com/PNKP237/EHU32/issues/22#issuecomment-4077065147)).
+| Qty | Part | Where it goes |
+|---|---|---|
+| 1 | **L7805CV**, TO-220 (black body, metal tab with hole) | the regulator |
+| 1 | **470 µF, ≥ 25 V**, 105 °C electrolytic | input: IN rail ↔ GND rail |
+| 1 | **1000 µF, 10–16 V**, 105 °C electrolytic | output: OUT rail ↔ GND rail |
+| 2 | **100 nF** ceramic (marked "104") | one at the input, one at the output |
+| 1 | **220 µF, 10 V** electrolytic | directly on the PCM5102A's VIN/GND pins |
+| – | perfboard, M3 screw, thin wire | |
 
-**Mount it:**
-1. Solder the 7805's metal tab to the radio's metal case or a large ground area – it gets warm.
-2. Keep the electrolytic capacitors away from the 7805 – heat ages them.
+**Step by step:**
+
+1. **Identify the legs.** Hold the 7805 with the text facing you and the legs pointing down: **left = IN, middle = GND, right = OUT.**
+2. **Identify the polarity of the electrolytics.** The side with the light **stripe is minus (−)**, the **longer leg is plus (+)**. Wrong way round they can burst.
+3. Solder the 7805 **flat** onto the perfboard, legs in three holes in a row.
+4. Make three rails on the back with solder bridges or bare wire: **IN rail** from the left leg, **OUT rail** from the right leg, **GND rail** from the middle leg.
+5. Input: **470 µF** with **+ on the IN rail, − (stripe) on the GND rail**, plus a **100 nF** next to it (no polarity).
+6. Output: **1000 µF** with **+ on the OUT rail, − on the GND rail**, plus a **100 nF** next to it.
+7. **Test before connecting anything:** 12 V (car battery, lab supply or a 9–12 V adapter) to IN/GND → OUT must read **4.9–5.1 V**.
+8. Wires: IN ← switched 8–14 V from the radio, GND ← radio case; OUT → VIN of ESP32 and PCM5102 and VCC of the CAN module, GND → GND of all three.
+9. **Mount:** screw the 7805's metal tab to the radio's metal case. The tab is GND, so no insulation is needed – the case is the heatsink. Keep the electrolytics away from the warm 7805.
+
+**Even easier:** ready-made "LM7805 regulator module" boards exist with the 7805 and capacitors already fitted. Check that the input capacitor is at least 470 µF, or add one.
+
+**Reverse-polarity diode (optional):** put a **Schottky diode (SS14 / 1N5819, ~0.4 V drop)** in the IN wire, stripe towards the 7805. Don't use a 1N4007 when you feed from the **8 V** rail – its 0.7–1 V drop leaves the 7805 with too little input voltage (it needs about 7 V).
 
 **Feed it** from a point in the radio that has **8–14 V when the radio is on and 0 V when it's off:**
 
