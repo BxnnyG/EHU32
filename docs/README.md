@@ -30,7 +30,8 @@ Found something wrong? Send a pull request with a photo or measurement (issues a
 | File | Content |
 |---|---|
 | [wiring-overview.svg](images/wiring-overview.svg) | ESP32 ↔ PCM5102 ↔ CAN transceiver ↔ car |
-| [power-7805.svg](images/power-7805.svg) | recommended 7805 supply with capacitor values |
+| [power-7805-build.jpg](images/power-7805-build.jpg) | building the 7805 supply on perfboard, with real-looking parts |
+| [wiring-modules-photo.jpg](images/wiring-modules-photo.jpg) | module wiring with real module photos (from EHU32_wiring.pdf) |
 | [pcm5102-jumpers.jpg](images/pcm5102-jumpers.jpg) | H1L–H4L jumpers and SCK pad on real module photos |
 | [obd2-socket.svg](images/obd2-socket.svg) | OBD socket – which two pins to use |
 | [cd30mp3/](images/cd30mp3/) | annotated CD30 MP3 board photos, [solder map](images/cd30mp3/cd30mp3-solder-map.jpg) |

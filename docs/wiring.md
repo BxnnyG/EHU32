@@ -4,7 +4,9 @@
 
 **What you'll do:** connect the ESP32, the PCM5102A DAC and the CAN module to each other, then to the car.
 
-![Wiring overview](images/wiring-overview.svg)
+![Wiring with real modules](images/wiring-modules-photo.jpg)
+
+*Module wiring from the upstream [`EHU32_wiring.pdf`](../EHU32_wiring.pdf). Schematic version incl. the optional GPIO27: [wiring-overview.svg](images/wiring-overview.svg).*
 
 ---
 
@@ -116,6 +118,3 @@ The firmware sets GPIO27 **HIGH while sleeping** and **LOW once the car is awake
 - switch the DAC's supply with a small LDO that has an enable/inhibit input (e.g. ST KF50 in SO-8 – check which level switches it off, the datasheet doesn't say it clearly), or
 - put an SN65HVD230 into standby via its Rs pin (pin 8: LOW = active, high = standby). Most SN65HVD230 modules tie Rs to GND – that trace would have to be cut.
 
-### Original drawing
-
-[`EHU32_wiring.pdf`](../EHU32_wiring.pdf) from the upstream project shows the same connections with module photos (without GPIO27 and without power/car side).
