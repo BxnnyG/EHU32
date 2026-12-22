@@ -25,6 +25,7 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 
 | Symptom | Cause / fix | Source |
 |---|---|---|
+| Stutter and disconnects on Android, newer ESP-IDF firmware | AAC runs the ESP32 out of RAM without PSRAM → turn off "HD audio" for EHU32 / use SBC only | [CD30 field notes](radios/cd30-cd30mp3.md#field-notes-from-a-real-install-december-2026) |
 | Stutter, mostly iPhone | **clone ESP32-WROOM-32E with BoyaMicro flash** → use genuine module (WeAct D0WD v3 recommended) | [#6](https://github.com/PNKP237/EHU32/issues/6#issuecomment-2832689709) |
 | Distortion/clipping at high phone volume | phone applies "absolute volume". Android: Developer options → **Disable absolute volume**; keep phone at ~50–80 %; lower radio **Aux in volume** | [#21](https://github.com/PNKP237/EHU32/issues/21#issuecomment-4033945937), [#1](https://github.com/PNKP237/EHU32/issues/1) |
 | Android stutter | Bluetooth settings → EHU32 → disable "Keep volume consistent" (where offered) | upstream README |
@@ -42,6 +43,7 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 |---|---|---|
 | No track info on CD40USB/DVD100 | AUX screen not detected → test build | [#27](https://github.com/PNKP237/EHU32/issues/27) |
 | Text cut off at a character | display can't render that char → rest of the line is dropped (e.g. ő, ű; Cyrillic) | [wiki](https://github.com/PNKP237/EHU32/wiki/Programming-for-Opel-Vauxhall-displays-and-general-GM-CAN%E2%80%90bus-quirks) · [#23](https://github.com/PNKP237/EHU32/issues/23) |
+| Whole middle line empty after sending symbols | the display can't draw Unicode arrows and drops the line – use ASCII | [CD30 field notes](radios/cd30-cd30mp3.md#field-notes-from-a-real-install-december-2026) |
 | Title too long | no scrolling (display doesn't report overflow) | [#12](https://github.com/PNKP237/EHU32/issues/12) |
 | Stray `ÿ` on CID line 3 | buffer limit with very long strings | [#6](https://github.com/PNKP237/EHU32/issues/6) |
 | BID strings truncated | BID-optimised builds in #15 | [#15](https://github.com/PNKP237/EHU32/issues/15) |
@@ -59,6 +61,8 @@ Find your symptom, go through the causes from top to bottom. The last column lin
 | Radio ◀ ▶ reversed (some CD30MP3) | beta "reverse" build | [#21](https://github.com/PNKP237/EHU32/issues/21) |
 | Climate menu "moves by itself" (Vectra C) | fixed in 0.9.5 (AC macro only after ≥ 0.4 s hold) | [#7](https://github.com/PNKP237/EHU32/issues/7) |
 | Play/pause on wheel does nothing with factory UHP | intentional – UHP uses that button | [#23](https://github.com/PNKP237/EHU32/issues/23) |
+| Only key 8 seems to work | number keys need a long press (≈ 0.5 s; 8 = 5 s, 9 = 10 s) | [CD30 field notes](radios/cd30-cd30mp3.md#field-notes-from-a-real-install-december-2026) |
+| CD30 MP3 (2008): titles shown, but wheel ▲▼ and ◀ ▶ dead (newer ESP-IDF firmware) | radio reports AUX as `05 08`, firmware expected `05 07` – fix pending upstream | [CD30 field notes](radios/cd30-cd30mp3.md#field-notes-from-a-real-install-december-2026) |
 | The 4-way button on CD30 MP3 / CD70 does nothing for EHU32 | it sends no CAN messages – EHU32 can't see it. Use the steering wheel or the ◀ ▶ buttons (hold ≥ 0.4 s, test build) | [#15](https://github.com/PNKP237/EHU32/issues/15#issuecomment-3289876405) |
 
 ## OTA update
