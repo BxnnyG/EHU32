@@ -176,6 +176,36 @@ Same label, also useful: **AR** (amplifier remote – 12 V only while the radio 
 
 ---
 
+## Field notes from a real install (December 2026)
+
+Learned on a 2008 Delphi-Grundig CD30 MP3 in an Astra H with the three-line display, over about a week of daily driving with a serial log running. Useful if something "almost works".
+
+**Before you blame the hardware**
+
+| What you see | What it really is | What to do |
+|---|---|---|
+| Only key 8 seems to work | The number keys need a **long press** (about 0.5 s, key 8 even 5 s, key 9 10 s). A short tap does nothing. | Hold the key and count. |
+| Display shows the song, but steering wheel ▲▼ and the radio's ◀ ▶ do nothing | This radio reports AUX as `05 08` on CAN ID `541`; the newer ESP-IDF test firmware only accepted `05 07`, so EHU32 never thought AUX was active. | Fixed in a pending upstream pull request. The Arduino v0.9.5 release does not poll the source and is not affected. |
+| Music stutters, phone keeps disconnecting (Android, newer firmware) | AAC needs about 50 KB of extra RAM; an ESP32 without PSRAM then runs out of memory. | Use SBC only: turn off "HD audio" for EHU32 in the phone's Bluetooth settings, or build without AAC. SBC at bitpool 53 sounds the same through the factory speakers. |
+| Display freezes on "Aux" for minutes, or EHU32 restarts by itself while driving | Two firmware bugs in the CAN code (a lost "sent" confirmation and a watchdog woken early). | Fixed in pending upstream pull requests. |
+| Soft crackle at high volume | The DAC output is hot for the CD30's AUX input. | Phone at 50–80 %, or lower the output by about 6 dB in firmware. |
+
+**What the display can show**
+
+- Only the **middle line** belongs to EHU32 – the song title, **15 characters** visible. Album and artist are sent but not shown. The top line (clock, outside temperature) and the bottom line (board computer) belong to the car.
+- `°` works. Unicode arrows (↑ ↓ ⇧ …) do not: the display then leaves the whole line empty. Stick to plain ASCII.
+- The radio repeats its own "Aux" text every 5 s. When it shows its **sound menu**, the text arrives with field ID `B0` – that is how firmware can tell the menu apart from the AUX screen. The SOUND key itself is not on the CAN bus.
+
+**Bluetooth inside the metal case**
+
+The ESP32 DevKit (PCB antenna) sat inside the closed radio here. The signal was good enough in the cabin once AAC was off, but an antenna led out of the case (see Step 4) is still the safer choice.
+
+**What is on the MS-CAN (read-only)**
+
+Speed, RPM, coolant temperature, range, outside temperature, date/time and the radio's active source are all readable on the MS-CAN; cruise control, fuel level and the odometer are not (they are on the engine bus). The details went to the [Car-CAN-Message-DB](https://github.com/JJToB/Car-CAN-Message-DB/pull/9).
+
+---
+
 ## The reference install
 
 This is how the EHU32 author built it into his CD30 MP3 ([#3](https://github.com/PNKP237/EHU32/issues/3#issuecomment-2121866276)):
